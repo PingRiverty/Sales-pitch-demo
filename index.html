@@ -7,7 +7,7 @@
 <link id="favicon" rel="icon" type="image/svg+xml" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Demo version: see VERSION_HISTORY in the script (current V0.42) -->
+<!-- Demo version: see VERSION_HISTORY in the script (current V0.44) -->
 <!-- Riverty pages: GT Ultra Median and SF Pro Text, embedded as subset WOFF2 in the stylesheet below. Never merchant-driven. -->
 <!-- Merchant fonts: href replaced at runtime from merchantConfig.fonts.href -->
 <link id="merchantFonts" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -534,6 +534,12 @@
   /* Field errors */
   .field-error{font-size:12px; color:#B3261E; margin-top:4px; display:none;}
   .field-error.show{display:block;}
+  /* Grey label, Germany: Riverty T&C / privacy consent under the selected method. */
+  .pm-consent{display:flex; align-items:flex-start; gap:10px; margin-top:12px; font-size:13px; color:var(--ink); line-height:1.5; cursor:pointer;}
+  .pm-consent:first-child{margin-top:0;}
+  .pm-consent input{width:16px; height:16px; margin:2px 0 0; flex-shrink:0; accent-color:var(--brand-primary); cursor:pointer;}
+  .pm-consent a{color:#0B5CD5; text-decoration:underline;}
+  .pm-consent input.invalid{outline:2px solid #B3261E; outline-offset:1px;}
   input.invalid, select.invalid{border-color:#B3261E;}
 
   /* Delivery method */
@@ -2005,6 +2011,7 @@
                 <option value="NL">Netherlands</option>
                 <option value="BE">Belgium</option>
                 <option value="DE">Germany</option>
+                <option value="AT">Austria</option>
               </select>
             </div>
             <div><label>Postcode</label><input type="text" id="fPostcode" inputmode="numeric" placeholder="3011 AB"><div class="field-error" data-err="fPostcode"></div></div>
@@ -2899,7 +2906,7 @@
       <div class="cfg-sec-body">
         <div class="field-group">
           <label class="field-label">Market</label>
-          <div class="pm-grid cfg-grid" id="marketPicker"></div>
+          <select class="option-select" id="marketPicker" aria-label="Market" onchange="selectMarket(this.value)"></select>
           <div class="field-hint">Also switches the demo shopper, address, phone number, VAT and price format.</div>
         </div>
         <div class="field-group">
@@ -3636,6 +3643,21 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
       },
       pickups:[ 'Packstation — Friedrichstraße 95, Berlin', 'Pickup point — Torstraße 140, Berlin' ],
       demoIban:'DE89370400440532013000', // standard test IBAN, not a real account
+    },
+    AT: {
+      code:'AT', label:'Austria', locale:'de-AT', vat:0.20, dial:'+43',
+      flag:'<svg class="rhc-flag" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="5" fill="#ED2939"/><rect y="5" width="21" height="5" fill="#fff"/><rect y="10" width="21" height="5" fill="#ED2939"/></svg>',
+      shopper:{ name:'Anna Gruber', dob:'09-05-1990', email:'anna.gruber@gmail.com', phone:'0664 1234567', phoneIntl:'+43 664 1234567' },
+      rhcPhone:'664 1234567',
+      address:{ postcode:'1070', houseNumber:'45', street:'Mariahilfer Straße', city:'Wien' },
+      lookup:{
+        '1070|45': { street:'Mariahilfer Straße', city:'Wien' },
+        '1070|1':  { street:'Mariahilfer Straße', city:'Wien' },
+        '1010|1':  { street:'Stephansplatz', city:'Wien' },
+        '5020|1':  { street:'Getreidegasse', city:'Salzburg' },
+      },
+      pickups:[ 'Post Abholstation — Mariahilfer Straße 120, Wien', 'Pickup point — Neubaugasse 25, Wien' ],
+      demoIban:'AT611904300234573201', // standard test IBAN, not a real account
     },
   };
   let currentMarket = 'NL';
@@ -5224,8 +5246,8 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     { id:'invoice30', label:'30-day Invoice', subtitle:'Buy now, pay in 30 days', group:'riverty', enabled:true },
     { id:'invoicemonthly', label:'Monthly Invoice', subtitle:'Consolidate your monthly purchases in one invoice', group:'riverty', enabled:true },
     { id:'payin3', label:'Pay in 3', subtitle:'Split your payment in 3 equal instalments at 0%', group:'riverty', enabled:true, installments:true, markets:['NL'] },
-    { id:'instalments', label:'Instalments', subtitle:'Choose from 3 up to 24 monthly instalments depending on the purchase amount', group:'riverty', enabled:true, markets:['DE'] },
-    { id:'ideal', label:'iDEAL / Wero', group:'ideal', enabled:true, logoImg:IDEAL_WERO_LOGO,
+    { id:'instalments', label:'Instalments', subtitle:'Choose from 3 up to 24 monthly instalments depending on the purchase amount', group:'riverty', enabled:true, markets:['DE', 'AT'] },
+    { id:'ideal', label:'iDEAL / Wero', group:'ideal', enabled:true, logoImg:IDEAL_WERO_LOGO, markets:['NL', 'DE'],
       info:'You\'ll be redirected to your bank to confirm this payment.', mock:'redirect', buttonLabel:'Continue to iDEAL' },
     { id:'paypal', label:'PayPal', group:'paypal', enabled:true, logoImg:PAYPAL_LOGO,
       info:'You\'ll be sent to PayPal to confirm this payment, then returned here to complete your order.', mock:'paypal', buttonLabel:'Continue to PayPal' },
@@ -5238,8 +5260,8 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
       needsDob:false }, // no date of birth for now; set to true (or remove) when that changes
   ];
   let paymentMethod = null;
-  // Some methods exist in one market only: 0% Pay in 3 in the Netherlands,
-  // Instalments (14.95%) in Germany.
+  // Some methods exist in some markets only: 0% Pay in 3 in the Netherlands,
+  // Instalments (14.95%) in Germany and Austria, iDEAL / Wero not in Austria.
   function methodInMarket(m){ return !m.markets || m.markets.includes(currentMarket); }
   // Some methods are Riverty-branded only in a given market: 14-day invoice
   // in the Netherlands is not offered as grey label there (still available
@@ -5249,6 +5271,14 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   function availableMethods(){
     return PAYMENT_METHODS.filter(m => m.enabled && methodInMarket(m) && (!whiteLabelRiverty || methodAllowsGreyLabelHere(m)));
   }
+
+  // Grey label in Germany and Austria: the shopper accepts Riverty's terms and privacy
+  // policy on the merchant checkout. Placeholder links for now.
+  const RIVERTY_TERMS_URL = '#riverty-terms';     // placeholder
+  const RIVERTY_PRIVACY_URL = '#riverty-privacy'; // placeholder
+  // Direct Debit is left out for now; add it back by removing it from GREY_CONSENT_EXCLUDED.
+  const GREY_CONSENT_EXCLUDED = ['directdebit'];
+  function needsGreyConsent(m){ return m && m.group === 'riverty' && !GREY_CONSENT_EXCLUDED.includes(m.id) && whiteLabelRiverty && DACH_MARKETS.includes(currentMarket); }
 
   function paymentExpandBody(m){
     let html = '';
@@ -5273,6 +5303,12 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
         </div>
       </div>`;
     if (m.mock === 'paypal') html += `<div class="pm-paypal-btn">Continue with PayPal</div>`;
+    if (needsGreyConsent(m)) html += `
+      <label class="pm-consent">
+        <input type="checkbox" id="pmConsent-${m.id}">
+        <span>I accept the <a href="${RIVERTY_TERMS_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">terms and conditions</a> and the <a href="${RIVERTY_PRIVACY_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">privacy policy</a> of Riverty.</span>
+      </label>
+      <div class="field-error" data-err="pmConsent-${m.id}">Accept the terms and conditions and the privacy policy to continue.</div>`;
     return html;
   }
 
@@ -5388,8 +5424,11 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // "Payments with RIVERTY" attribution, shown under white-labelled methods
   // that still settle through Riverty (14-day invoice in DE: "Powered by").
   const WHITE_LABEL_ATTRIBUTION_IDS = ['invoice14', 'invoice30', 'invoicemonthly', 'payin3', 'instalments', 'directdebit'];
-  // 14-day invoice in Germany says "Powered by Riverty"; everywhere else it is
-  // "Payments with Riverty". Same grey, size and green wordmark as the lockup.
+  // Germany and Austria share the grey-label name and tagline for 14-day invoice below.
+  const DACH_MARKETS = ['DE', 'AT'];
+  // 14-day invoice in Germany says "Powered by Riverty"; everywhere else,
+  // Austria included, it is "Payments with Riverty". Same grey, size and green
+  // wordmark as the lockup.
   const RIVERTY_WORDMARK_GREEN = svgUri(RIVERTY_WORDMARK.replace('{FILL}', '#527A42'));
   function whiteLabelAttributionHTML(m){
     if (m && m.id === 'invoice14' && currentMarket === 'DE') {
@@ -5397,14 +5436,14 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     }
     return `<div class="wl-attribution"><img src="${RIVERTY_ATTRIBUTION}" alt="Payments with Riverty"></div>`;
   }
-  // Grey-label 14-day invoice in Germany has its own name and tagline, on the
-  // merchant checkout and on the Riverty page alike. Branded DE and other
-  // markets keep "14-day Invoice" / "Buy now, pay in 14 days".
-  const DE_GREY_INVOICE14_LABEL = 'Pay in 14 days';
-  const DE_GREY_INVOICE14_TAGLINE = 'Pay after receiving your order';
-  function isDeGreyInvoice14(id){ return id === 'invoice14' && currentMarket === 'DE' && whiteLabelRiverty; }
-  function methodLabel(m){ return isDeGreyInvoice14(m.id) ? DE_GREY_INVOICE14_LABEL : m.label; }
-  function methodSubtitle(m){ return isDeGreyInvoice14(m.id) ? DE_GREY_INVOICE14_TAGLINE : m.subtitle; }
+  // Grey-label 14-day invoice in Germany and Austria has its own name and
+  // tagline, on the merchant checkout and on the Riverty page alike. Branded
+  // DE/AT and other markets keep "14-day Invoice" / "Buy now, pay in 14 days".
+  const DACH_GREY_INVOICE14_LABEL = 'Pay in 14 days';
+  const DACH_GREY_INVOICE14_TAGLINE = 'Pay after receiving your order';
+  function isDachGreyInvoice14(id){ return id === 'invoice14' && DACH_MARKETS.includes(currentMarket) && whiteLabelRiverty; }
+  function methodLabel(m){ return isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_LABEL : m.label; }
+  function methodSubtitle(m){ return isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : m.subtitle; }
   let whiteLabelRiverty = false;
   function setWhiteLabel(on){
     whiteLabelRiverty = !!on;
@@ -5592,6 +5631,10 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     if (!deleting && (d.length === 2 || d.length === 4)) return out + '-';
     return out;
   }
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id && el.id.indexOf('pmConsent-') === 0 && el.checked) setFieldError(el.id, null);
+  });
   document.addEventListener('input', (e) => {
     const el = e.target;
     if (!el.id || el.id.indexOf('pmDob-') !== 0) return;
@@ -5624,6 +5667,16 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
           return;
         }
         setFieldError(dobFieldId, null);
+      }
+      if (needsGreyConsent(m)) {
+        const consentId = 'pmConsent-' + m.id;
+        const box = document.getElementById(consentId);
+        if (box && !box.checked) {
+          setFieldError(consentId, 'Accept the terms and conditions and the privacy policy to continue.');
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        setFieldError(consentId, null);
       }
       trackEvent('checkout_started', { method: m.id, group: 'riverty', market: currentMarket, style: sfStyle, grey_label: whiteLabelRiverty });
       startRivertyFlow(m, collectedDob);
@@ -6021,7 +6074,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     document.querySelectorAll('[data-rhc-merchant-line]').forEach(el => { el.textContent = `${storeName} (${money(t.total)})`; });
     document.querySelectorAll('[data-rhc-lines]').forEach(el => { el.innerHTML = rivertyOrderLinesHTML(); });
     document.getElementById('rhcMethodTitle').textContent = copy.title;
-    document.getElementById('rhcMethodTagline').textContent = isDeGreyInvoice14(m.id) ? DE_GREY_INVOICE14_TAGLINE : copy.tagline;
+    document.getElementById('rhcMethodTagline').textContent = isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : copy.tagline;
     // Shoppers who will sign a credit agreement are told upfront. Instalments
     // has its own plan and agreement screens, so no toast there (as in Figma 68:15044).
     document.getElementById('rhcCreditToast').hidden = !rivertyCreditAgreement || m.id === 'instalments' || m.id === 'directdebit';
@@ -7248,6 +7301,25 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // change and a short list of what changed. The Customize panel shows it.
   const VERSION_HISTORY = [
     {
+      version: '0.44',
+      date: '2026-12-01T12:00:00Z',
+      author: '',
+      changes: [
+        'Germany and Austria, grey label: the Riverty invoice and instalment methods (not Direct Debit) now show a checkbox under them when selected, "I accept the terms and conditions and the privacy policy of Riverty", with both as blue links (placeholders for now). The order cannot be placed until it is ticked.',
+      ]
+    },
+    {
+      version: '0.43',
+      date: '2026-11-09T12:00:00Z',
+      author: '',
+      changes: [
+        'New market: Austria (?market=at). Fictional Austrian shopper (Anna Gruber, +43 664 1234567, Mariahilfer Straße 45, 1070 Wien), Austrian address auto-fill and pickup points, 20% VAT, de-AT price format, Austrian test IBAN for Direct Debit, +43 on the Riverty SMS screen and the hosted page URL under /pay/at/.',
+        'Austria payment methods: 14-day Invoice, 30-day Invoice, Monthly Invoice, Instalments, Direct Debit, PayPal and Credit Card. Instalments is now Germany and Austria; iDEAL / Wero is no longer shown in Austria (Netherlands and Germany as before).',
+        'Austria follows the German name and tagline: grey-label 14-day invoice is "Pay in 14 days" / "Pay after receiving your order", on the checkout and the Riverty page. Unlike Germany it carries "Payments with Riverty", not "Powered by Riverty". The AusweisApp ID check stays Germany only (German eID); Austria uses ID and selfie.',
+        'Customize > Payments: the market is now a dropdown instead of tiles.',
+      ]
+    },
+    {
       version: '0.42',
       date: '2026-10-13T12:00:00Z',
       author: '',
@@ -7534,10 +7606,9 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
 
   // ---------- Market switch ----------
   function renderMarketPicker(){
-    document.getElementById('marketPicker').innerHTML = Object.values(MARKETS).map(mk => `
-      <button type="button" class="pm-tile ${mk.code === currentMarket ? 'active' : ''}" data-market="${mk.code}" onclick="selectMarket('${mk.code}')" aria-pressed="${mk.code === currentMarket}">
-        <span class="market-flag">${mk.flag}</span><span class="pm-label">${mk.label}</span>
-      </button>`).join('');
+    // A dropdown, so more markets fit without growing the panel.
+    document.getElementById('marketPicker').innerHTML = Object.values(MARKETS).map(mk =>
+      `<option value="${mk.code}"${mk.code === currentMarket ? ' selected' : ''}>${mk.label}</option>`).join('');
   }
   function applyMarket(){
     const mk = market();
