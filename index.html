@@ -7,7 +7,7 @@
 <link id="favicon" rel="icon" type="image/svg+xml" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Demo version: see VERSION_HISTORY in the script (current V0.44) -->
+<!-- Demo version: see VERSION_HISTORY in the script (current V0.45) -->
 <!-- Riverty pages: GT Ultra Median and SF Pro Text, embedded as subset WOFF2 in the stylesheet below. Never merchant-driven. -->
 <!-- Merchant fonts: href replaced at runtime from merchantConfig.fonts.href -->
 <link id="merchantFonts" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1200,6 +1200,24 @@
   .cfg-seg span{display:block; text-align:center; padding:7px 8px; border-radius:7px; font-size:13px; font-weight:600; color:var(--ink-soft);}
   .cfg-seg input:checked + span{background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,0.08);}
   .cfg-seg input:focus-visible + span{outline:2px solid var(--ink); outline-offset:1px;}
+  /* Riverty branded / grey label: two large choice cards with a visible radio,
+     a small checkout preview and the description always on show. */
+  .cfg-look{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .cfg-look-opt{position:relative; cursor:pointer; display:flex;}
+  .cfg-look-opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+  .cfg-look-card{flex:1; display:flex; flex-direction:column; gap:4px; padding:12px; border:1.5px solid var(--line); border-radius:var(--radius); background:#fff; transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;}
+  .cfg-look-opt:hover .cfg-look-card{border-color:var(--ink-soft);}
+  .cfg-look-opt input:checked + .cfg-look-card{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink); background:var(--paper-dim);}
+  .cfg-look-opt input:focus-visible + .cfg-look-card{outline:3px solid var(--ink); outline-offset:2px;}
+  .cfg-look-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;}
+  .cfg-look-radio{width:20px; height:20px; border-radius:50%; border:2px solid var(--ink-soft); background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cfg-look-opt input:checked + .cfg-look-card .cfg-look-radio{border-color:var(--ink); background:var(--ink);}
+  .cfg-look-opt input:checked + .cfg-look-card .cfg-look-radio::after{content:''; width:5px; height:9px; margin-top:-2px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg);}
+  .cfg-look-preview{width:44px; height:28px; flex-shrink:0;}
+  .cfg-look-preview svg{width:60%; height:auto; color:var(--ink);}
+  .cfg-look-title{font-size:14px; font-weight:600; color:var(--ink);}
+  .cfg-look-desc{font-size:12px; line-height:1.45; color:var(--ink-soft);}
+  @media (max-width:380px){ .cfg-look{grid-template-columns:1fr;} }
   .cfg-pm-head{font-size:12px; color:var(--ink-soft); margin:4px 0 0;}
   .cfg-pm-head + .toggle-row{padding-top:4px;}
   #configDrawer .toggle-row input{accent-color:var(--ink);}
@@ -2914,12 +2932,25 @@
           <div id="paymentMethodToggles"></div>
         </div>
         <div class="field-group">
-          <span class="field-label">Riverty methods show as</span>
-          <div class="cfg-seg" role="radiogroup" aria-label="Riverty methods show as">
-            <label><input type="radio" name="rivertyLook" value="branded" data-hint="Riverty logo on each Riverty method at checkout." checked><span>Riverty branded</span></label>
-            <label><input type="radio" name="rivertyLook" value="wl" data-hint="Neutral icon plus a &ldquo;Payments with Riverty&rdquo; line. The Riverty page itself stays branded."><span>Grey label</span></label>
+          <span class="field-label" id="rivertyLookLabel">Riverty methods show as</span>
+          <div class="cfg-look" role="radiogroup" aria-labelledby="rivertyLookLabel">
+            <label class="cfg-look-opt">
+              <input type="radio" name="rivertyLook" value="branded" checked aria-describedby="rivertyLookBrandedDesc">
+              <span class="cfg-look-card">
+                <span class="cfg-look-top"><span class="cfg-look-radio" aria-hidden="true"></span><span class="pm-logo-box pm-logo-riverty cfg-look-preview" data-look-preview="branded" aria-hidden="true"></span></span>
+                <span class="cfg-look-title">Riverty branded</span>
+                <span class="cfg-look-desc" id="rivertyLookBrandedDesc">Riverty logo on each Riverty method at checkout.</span>
+              </span>
+            </label>
+            <label class="cfg-look-opt">
+              <input type="radio" name="rivertyLook" value="wl" aria-describedby="rivertyLookWlDesc">
+              <span class="cfg-look-card">
+                <span class="cfg-look-top"><span class="cfg-look-radio" aria-hidden="true"></span><span class="pm-logo-box cfg-look-preview" data-look-preview="wl" aria-hidden="true"></span></span>
+                <span class="cfg-look-title">Grey label</span>
+                <span class="cfg-look-desc" id="rivertyLookWlDesc">Neutral icon plus a &ldquo;Payments with Riverty&rdquo; line. The Riverty page stays branded.</span>
+              </span>
+            </label>
           </div>
-          <div class="field-hint" data-hint-for="rivertyLook"></div>
         </div>
       </div>
     </details>
@@ -5306,7 +5337,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     if (needsGreyConsent(m)) html += `
       <label class="pm-consent">
         <input type="checkbox" id="pmConsent-${m.id}">
-        <span>I accept the <a href="${RIVERTY_TERMS_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">terms and conditions</a> and the <a href="${RIVERTY_PRIVACY_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">privacy policy</a> of Riverty.</span>
+        <span>I accept the <a href="${RIVERTY_TERMS_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">terms and conditions</a> and the <a href="${RIVERTY_PRIVACY_URL}" target="_blank" rel="noopener" onclick="event.stopPropagation()">privacy policy</a> of the payment provider.</span>
       </label>
       <div class="field-error" data-err="pmConsent-${m.id}">Accept the terms and conditions and the privacy policy to continue.</div>`;
     return html;
@@ -5379,8 +5410,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const row = m => {
       const fixed = m.id === 'card' || m.id === 'paypal';
       const note = fixed ? 'always on'
-        : (m.markets ? m.markets.map(c => MARKETS[c].label).join(', ') + ' only'
-        : (m.brandedOnlyMarkets ? 'Riverty branded only in ' + m.brandedOnlyMarkets.map(c => MARKETS[c].label).join(', ') : ''));
+        : (m.markets ? m.markets.map(c => MARKETS[c].label).join(', ') + ' only' : '');
       return `
       <label class="toggle-row${fixed ? ' is-fixed' : ''}" data-pm-row="${m.id}">
         <input type="checkbox" data-pmtoggle="${m.id}" ${m.enabled || fixed ? 'checked' : ''} ${fixed ? 'disabled' : `onchange="togglePaymentMethod('${m.id}', this.checked)"`}>
@@ -5450,6 +5480,13 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const r = document.querySelector(`input[name="rivertyLook"][value="${on ? 'wl' : 'branded'}"]`);
     if (r) r.checked = true;
   }
+  // Previews in the Customize toggle use the exact logos shown at checkout.
+  (function fillLookPreviews(){
+    const b = document.querySelector('[data-look-preview="branded"]');
+    const w = document.querySelector('[data-look-preview="wl"]');
+    if (b) b.innerHTML = `<img src="${RIVERTY_LOGO}" alt="">`;
+    if (w) w.innerHTML = WHITE_LABEL_ICON;
+  })();
   document.querySelectorAll('input[name="rivertyLook"]').forEach(r => r.addEventListener('change', () => {
     setWhiteLabel(r.value === 'wl');
     renderPaymentMethods();
@@ -7300,6 +7337,16 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // bump the version by 0.01, set the UTC timestamp, the person who made the
   // change and a short list of what changed. The Customize panel shows it.
   const VERSION_HISTORY = [
+    {
+      version: '0.45',
+      date: '2026-12-01T15:00:00Z',
+      author: '',
+      changes: [
+        'Customize > Payments: the "(Riverty branded only in Netherlands)" note after 14-day Invoice is gone.',
+        'Germany and Austria, grey label: the checkout checkbox now reads "I accept the terms and conditions and the privacy policy of the payment provider" instead of naming Riverty.',
+        'Customize > Payments: "Riverty methods show as" is now two large cards (Riverty branded, Grey label), each with a visible radio, a small preview of the checkout logo and its description, so the choice is easier to spot and use.',
+      ]
+    },
     {
       version: '0.44',
       date: '2026-12-01T12:00:00Z',
