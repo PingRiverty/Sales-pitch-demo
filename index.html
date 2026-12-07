@@ -1646,6 +1646,63 @@
   }
   .rhc-resend svg{width:16px; height:16px; display:block;}
 
+  /* Austria changes (Figma 0:6361): OTP next steps, HCO credit notice, credit agreement.
+     Elements that exist only for Austria carry the hidden attribute, toggled in rhcApplyMarketCopy. */
+  .rhc [hidden]{display:none !important;}
+  .rhc-next{display:flex; flex-direction:column; gap:4px; margin-top:8px;}
+  .rhc-next-title{margin:0; font-size:16px; font-weight:600; line-height:1.5; color:var(--r-ink);}
+  .rhc-next ul{list-style:none; margin:0; padding:0;}
+  .rhc-next li{display:flex; align-items:center; gap:16px; padding:8px 0; font-size:16px; line-height:1.5; color:var(--r-ink);}
+  .rhc-next img{width:16px; height:16px; flex-shrink:0; display:block;}
+  /* Figma 7:1869: title 32px below the header, 8px above the body text, 24px between body and field. */
+  body.force-mobile #rivertyStage-phone.is-new .rhc-title{padding-top:32px; min-height:0;}
+  body.force-mobile #rivertyStage-phone.is-new .rhc-content{padding-top:8px;}
+  #rivertyStage-phone.is-new .rhc-otp{gap:24px;}
+  @media (max-width:819px){ body:not(.force-mobile) #rivertyStage-phone.is-new .rhc-title{padding-top:32px; min-height:0;} body:not(.force-mobile) #rivertyStage-phone.is-new .rhc-content{padding-top:8px;} }
+  .rhc-notice{border:1px solid var(--r-border-soft); border-radius:var(--r-radius-m); padding:16px 12px; background:#fff;}
+  .rhc-notice-title{margin:0 0 4px; font-size:14px; font-weight:600; line-height:normal; color:var(--r-ink);}
+  .rhc-notice ul{margin:0; padding-left:21px; font-size:14px; line-height:normal; color:var(--r-soft);}
+  .rhc-ca-future{margin:0; font-size:13px; line-height:1.3; color:var(--r-soft);}
+  .rhc-ca-div{border:0; border-top:1px solid var(--r-border-soft); margin:12px 0;}
+  .rhc .rhc-linkbtn{color:var(--r-link);}
+  .rhc-linkbtn{background:none; border:none; padding:0; font:inherit; color:var(--r-link); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .rhc-chans{display:flex; flex-direction:column; gap:8px;}
+  .rhc-chan{display:flex; align-items:center; gap:12px; min-height:40px; cursor:pointer; font-size:16px; line-height:1.5;}
+  .rhc-chan input{position:absolute; opacity:0; width:1px; height:1px; margin:0;}
+  .rhc-chan input:checked + .rhc-radio::after{transform:scale(1);}
+  .rhc-chan input:focus-visible + .rhc-radio{outline:2px solid var(--r-green); outline-offset:2px;}
+  .rhc-newrules h3{font-size:16px; font-weight:600; line-height:1.5; margin:16px 0 0;}
+  .rhc-newrules h3:first-child{margin-top:0;}
+  /* Exact Figma values (review 7:1909, credit agreement 7:3444): bordered cards without shadow, 14px labels,
+     title at 6px from the header, 14px radio labels with 8px/16px padding. */
+  body.force-mobile #rivertyStage-form.is-new .rhc-title{align-items:flex-start;}
+  body.force-mobile #rivertyStage-credit.is-new .rhc-title{min-height:35px; align-items:flex-start;}
+  body.force-mobile #rivertyStage-credit.is-new .rhc-content{padding-top:16px;}
+  @media (max-width:819px){
+    body:not(.force-mobile) #rivertyStage-form.is-new .rhc-title{align-items:flex-start;}
+    body:not(.force-mobile) #rivertyStage-credit.is-new .rhc-title{min-height:35px; align-items:flex-start;}
+    body:not(.force-mobile) #rivertyStage-credit.is-new .rhc-content{padding-top:16px;}
+  }
+  #rivertyStage-credit.is-new .rhc-ca-card{box-shadow:none; border:1px solid var(--r-border-soft); padding:16px; gap:4px;}
+  #rivertyStage-credit.is-new .rhc-ca-limit > span:first-child{font-size:14px; line-height:normal;}
+  #rivertyStage-credit.is-new .rhc-ca-div{margin:8px 0;}
+  #rivertyStage-credit.is-new #rhcCaApr{margin-top:4px;}
+  #rivertyStage-credit.is-new .rhc-ca-card.is-select{padding:16px 0; gap:8px;}
+  #rivertyStage-credit.is-new .rhc-ca-hint{padding:0 16px; color:#000; line-height:normal;}
+  #rivertyStage-credit.is-new .rhc-chans{gap:8px;}
+  #rivertyStage-credit.is-new .rhc-chan{padding:8px 16px; min-height:0; font-size:14px; line-height:normal;}
+  .rhc-newrules ul{margin:0; padding-left:20px; font-size:16px; line-height:1.5;}
+  /* Affordability (Austria, Figma 7:2031): the additional details page grows sections. */
+  .aff-grp{display:flex; flex-direction:column; gap:16px;}
+  .aff-grp[hidden], .aff-h[hidden], [data-aff][hidden], #kycGrpAbout[hidden], #kycSlotIncome[hidden]{display:none !important;}
+  .rhc .aff-h{display:flex; align-items:center; gap:8px; margin-top:8px;}
+  .aff-info{width:24px; height:24px; flex-shrink:0; padding:0; border:none; background:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .aff-info svg{width:18px; height:18px; display:block;}
+  .aff-help{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; line-height:1.3; color:var(--r-soft);}
+  .aff-help b{font-weight:700;}
+  .rhc .aff-sub2{margin:0;}
+  .aff-hint{display:block; font-size:14px; line-height:1.3; color:var(--r-soft); margin:-4px 0 8px;}
+
   /* ---------- Add to cart feedback ----------
      Just the count reacting. Nothing here declares a look that could clash
      with a merchant reskin; the badge already uses their own accent token. */
@@ -2103,18 +2160,28 @@
         </header>
         <div class="rhc-page">
           <div class="rhc-main">
-            <div class="rhc-title"><h1 class="rhc-title-text">Continue to payment</h1></div>
+            <div class="rhc-title"><h1 class="rhc-title-text" id="rhcPhoneTitle">Continue to payment</h1></div>
             <div class="rhc-content">
               <div class="rhc-otp">
-                <p class="rhc-otp-body">Log in or create your Riverty account to complete your payment.</p>
+                <p class="rhc-otp-body" id="rhcPhoneBody">Log in or create your Riverty account to complete your payment.</p>
                 <div class="rhc-slot"><label class="rhc-label" for="rhcPhoneInput">Mobile number</label>
                   <div class="rhc-phone">
                     <span class="rhc-cc" id="rhcCountryCode" aria-label="Country code +31, Netherlands"><span id="rhcFlag"><svg class="rhc-flag" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="5" fill="#AE1C28"/><rect y="5" width="21" height="5" fill="#fff"/><rect y="10" width="21" height="5" fill="#21468B"/></svg></span><span id="rhcDial">+31</span><svg class="rhc-cc-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M1.5 7.5L12 18L22.5 7.5" stroke="#282828" stroke-width="1.5"/></svg></span>
                     <input class="rhc-phone-input" id="rhcPhoneInput" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" value="">
                   </div></div>
+                <div class="rhc-next" data-at-only hidden>
+                  <p class="rhc-next-title">Next steps:</p>
+                  <ul>
+                    <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uLWZyYW1lIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTYuMDAwMDQgMS4zMzMyNUgxLjMzMzM3VjE0LjY2NjZIMTAuNjY2N1YxMC45OTk5TTcuMzMzMzcgMTEuOTk5OUg0LjY2NjdNOC4wMDAwNSA1Ljk5OTkyVjEuMzMzMjVIMTQuNjY2N1Y1Ljk5OTkyTDExLjMzMzQgOC42NjY1OUw4LjAwMDA1IDUuOTk5OTJaIiBzdHJva2U9IiM2ODY4NjgiLz4KPC9nPgo8L3N2Zz4K" alt="" width="16" height="16">Confirm your mobile number</li>
+                    <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uLWZyYW1lIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTEgMUgzLjY2NjY3VjExLjY2NjdIMTIuMzMzM00zLjY2NjY2IDguNjY2NjdIMTEuNjY2N0wxNC4zMzMzIDMuNjY2NjdINS4zMzMzM00zLjY2NjY2IDE0LjMzMzNWMTMuODMzSDQuMTY2OTVWMTQuMzMzM0gzLjY2NjY2Wk03LjY2NjY2IDE0LjMzMzNWMTMuODMzSDguMTY2OTNWMTQuMzMzM0g3LjY2NjY2WiIgc3Ryb2tlPSIjNjg2ODY4Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" width="16" height="16">Review your purchase</li>
+                    <li><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uLWZyYW1lIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTQuODMzMzEgOC41TDcuMTY2NjUgMTAuNUwxMS4xNjY2IDUuNU0xNC42NjY2IDguMDAwMDFDMTQuNjY2NiAxMS42ODE5IDExLjY4MTkgMTQuNjY2NyA3Ljk5OTk4IDE0LjY2NjdDNC4zMTgwOCAxNC42NjY3IDEuMzMzMzEgMTEuNjgxOSAxLjMzMzMxIDguMDAwMDFDMS4zMzMzMSA0LjMxODExIDQuMzE4MDggMS4zMzMzNCA3Ljk5OTk4IDEuMzMzMzRDMTEuNjgxOSAxLjMzMzM0IDE0LjY2NjYgNC4zMTgxMSAxNC42NjY2IDguMDAwMDFaIiBzdHJva2U9IiM2ODY4NjgiLz4KPC9nPgo8L3N2Zz4K" alt="" width="16" height="16">Place order</li>
+                  </ul>
+                </div>
               </div>
             </div>
-            <div class="rhc-bar"><button type="button" class="rhc-btn is-primary" id="rhcPhoneContinue">Continue</button></div>
+            <div class="rhc-bar"><p class="rhc-consent" data-at-only hidden>By continuing, you agree to Riverty&rsquo;s <span class="rhc-link">Privacy Policy<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7.99998 3.33H1.33331V14.6666H12.6666V7.99998M6.66665 9.33L14.6666 1.33M14.6666 6.67L14.6666 1.33H9.33331" stroke="#014BB3"/></svg></span> and consent to Riverty processing device data (e.g., setting cookies) for fraud prevention and risk management.</p>
+              <button type="button" class="rhc-btn is-primary" id="rhcPhoneContinue">Continue</button>
+              <button type="button" class="rhc-resend" data-at-only hidden onclick="rivertyConfirmCancel()"><span>Back to cart</span></button></div>
           </div>
         </div>
       </div>
@@ -2147,7 +2214,7 @@
 
       <div id="rivertyStage-form" style="display:none; flex:1; flex-direction:column;">
         <header class="rhc-header">
-          <button type="button" class="rhc-iconbtn is-back" id="rhcFormBack" aria-label="Back" onclick="ddBackToDetails()" hidden><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M22.5 7.5L12 18L22.5 28.5" stroke="#282828" stroke-width="1.5"/></svg></button>
+          <button type="button" class="rhc-iconbtn is-back" id="rhcFormBack" aria-label="Back" onclick="rhcFormBackClick()" hidden><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M22.5 7.5L12 18L22.5 28.5" stroke="#282828" stroke-width="1.5"/></svg></button>
           <svg class="rhc-logo" viewBox="0 0 117 14" role="img" aria-label="Riverty"><use href="#rhcLogoSym"/></svg>
           <button type="button" class="rhc-iconbtn" aria-label="Cancel payment" onclick="rivertyOpenSheet('rhcSheetCancel', this)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="#282828" stroke-width="1.5"/></svg></button>
         </header>
@@ -2191,6 +2258,15 @@
                   </div>
                 </div>
               </div>
+              <div class="rhc-notice" id="rhcCreditNotice" hidden>
+                <p class="rhc-notice-title">Pay later is now a credit in the EU</p>
+                <ul>
+                  <li>Apply once for a credit limit</li>
+                  <li>We check your creditworthiness</li>
+                  <li>Review and accept your credit agreement</li>
+                  <li>Then use Riverty like you used to</li>
+                </ul>
+              </div>
             </div>
             <div class="rhc-bar">
               <div class="rhc-bar-top">
@@ -2217,15 +2293,20 @@
         </header>
         <div class="rhc-page">
           <div class="rhc-main">
-            <div class="rhc-title"><h1 class="rhc-title-text">Agree and complete purchase</h1></div>
+            <div class="rhc-title"><h1 class="rhc-title-text" id="rhcCaTitle">Agree and complete purchase</h1></div>
             <div class="rhc-content">
               <p class="rhc-ca-intro" id="rhcCaIntro">We have assessed your creditworthiness and can offer you the credit limit below for this and future purchases. Your order will be placed once you accept the credit agreement.</p>
               <div class="rhc-ca-card">
                 <div class="rhc-ca-details">
+                  <div class="rhc-ca-limit" id="rhcCaTodayRow" hidden><span>Due today</span><span id="rhcCaTodayAmt"></span></div>
+                  <div class="rhc-ca-limit" id="rhcCaDueRow" hidden><span id="rhcCaDueLabel"></span><span id="rhcCaDueAmt"></span></div>
+                  <hr class="rhc-ca-div" id="rhcCaDiv" hidden>
                   <div class="rhc-ca-limit"><span id="rhcCaLabel">Credit limit</span><span id="rhcCreditLimit"></span></div>
                   <span class="rhc-ca-pill" id="rhcCaPill">0% APR</span>
+                  <p class="rhc-ca-future" id="rhcCaApr" hidden>0% APR <span style="font-weight:600">&middot;</span> No extra costs if you pay on time.</p>
+                  <p class="rhc-ca-future" id="rhcCaFuture" hidden>Your credit limit might be higher than this purchase. It&rsquo;s available to use for future Riverty purchases.</p>
                 </div>
-                <div class="rhc-ca-docs">
+                <div class="rhc-ca-docs" id="rhcCaDocs">
                   <p>Download:</p>
                   <ul>
                     <li>Preview of your <span class="rhc-link">credit agreement</span></li>
@@ -2233,7 +2314,7 @@
                   </ul>
                 </div>
               </div>
-              <div class="rhc-ca-card is-select">
+              <div class="rhc-ca-card is-select" id="rhcCaSelectCard">
                 <p class="rhc-ca-hint" id="rhcChannelLabel">Select how to receive your agreement and future updates</p>
                 <div class="rhc-select" id="rhcChannelSelect">
                   <button type="button" class="rhc-select-btn" id="rhcChannelBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rhcChannelLabel rhcChannelValue"><span id="rhcChannelValue">Email (with PDF)</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M1.5 7.5L12 18L22.5 7.5" stroke="#282828" stroke-width="1.5"/></svg></button>
@@ -2243,9 +2324,16 @@
                   </ul>
                 </div>
               </div>
+              <div class="rhc-ca-card is-select" id="rhcCaRadioCard" hidden>
+                <p class="rhc-ca-hint" id="rhcRadioLabel">Select how to receive your agreement</p>
+                <div class="rhc-chans" role="radiogroup" aria-labelledby="rhcRadioLabel">
+                  <label class="rhc-chan"><input type="radio" name="rhcChannelRadio" value="0" checked><span class="rhc-radio" aria-hidden="true"></span><span>Email (with PDF)</span></label>
+                  <label class="rhc-chan"><input type="radio" name="rhcChannelRadio" value="1"><span class="rhc-radio" aria-hidden="true"></span><span>In the Riverty App</span></label>
+                </div>
+              </div>
             </div>
             <div class="rhc-bar">
-              <p class="rhc-consent">By clicking &ldquo;Agree and complete&rdquo;, you agree, on your own behalf, to the terms and conditions of your credit agreement with Riverty Bank S.A.</p>
+              <p class="rhc-consent" id="rhcCaConsent">By clicking &ldquo;Agree and complete&rdquo;, you agree, on your own behalf, to the terms and conditions of your credit agreement with Riverty Bank S.A.</p>
               <button type="button" class="rhc-btn is-primary" id="rhcAgreeBtn" onclick="rivertyAgreeCredit()">Agree and complete</button>
             </div>
           </div>
@@ -2416,10 +2504,15 @@
         </header>
         <div class="rhc-page">
           <div class="rhc-main">
-            <div class="rhc-title"><h1 class="rhc-title-text">Complete your information</h1></div>
+            <div class="rhc-title"><h1 class="rhc-title-text" id="kycTitle">Complete your information</h1></div>
             <div class="rhc-content">
-              <p class="rhc-sub">We need a few more details to continue with your purchase</p>
-              <div class="rhc-slot">
+              <p class="rhc-sub" id="kycSub">We need a few more details to continue with your purchase</p>
+              <!-- Affordability (Austria, Figma 7:2031): the elements marked data-aff show only when it applies. -->
+              <p class="rhc-sub aff-sub2" data-aff hidden>We need to ask for some details about your personal and financial situation to do a one-time creditworthiness check.</p>
+              <div class="aff-help" data-aff hidden><span>Have questions? Tap the <b>i</b> to read more.</span><button type="button" class="aff-info" aria-label="Why is this needed?" onclick="rivertyOpenSheet('rhcSheetAfford', this)"><svg viewBox="0 0 24 24" fill="none" stroke="#282828" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.9" stroke-linecap="round"/></svg></button></div>
+              <div class="aff-grp" id="kycGrpAbout">
+                <h2 class="aff-h" data-aff hidden>About you</h2>
+                <div class="rhc-slot">
                 <label class="rhc-label" for="kycNationality">Your nationality</label>
                 <div class="kyc-select"><select class="rhc-text-input" id="kycNationality" required aria-describedby="kycNationalityError"><option value="" selected disabled>Select country</option></select><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="#282828" stroke-width="1.3"/></svg></div>
                 <div class="rhc-error" id="kycNationalityError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Choose your nationality</span></div>
@@ -2429,13 +2522,53 @@
                 <input class="rhc-text-input" id="kycBirthplace" type="text" autocomplete="off" aria-describedby="kycBirthplaceError">
                 <div class="rhc-error" id="kycBirthplaceError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Enter your place of birth</span></div>
               </div>
-              <div class="rhc-slot">
-                <label class="rhc-label" for="kycIncome">Primary source of income</label>
+              </div>
+              <div class="aff-grp">
+                <h2 class="aff-h" data-aff hidden>Your income<button type="button" class="aff-info" aria-label="Why is this needed?" onclick="rivertyOpenSheet('rhcSheetAfford', this)"><svg viewBox="0 0 24 24" fill="none" stroke="#282828" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.9" stroke-linecap="round"/></svg></button></h2>
+                <div class="rhc-slot" id="kycSlotIncome">
+                <label class="rhc-label" for="kycIncome" id="kycIncomeLabel">Primary source of income</label>
                 <div class="kyc-select"><select class="rhc-text-input" id="kycIncome" required aria-describedby="kycIncomeError"><option value="" selected disabled>Select option</option></select><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="#282828" stroke-width="1.3"/></svg></div>
                 <div class="rhc-error" id="kycIncomeError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Choose your primary source of income</span></div>
               </div>
+                <div class="rhc-slot" data-aff hidden>
+                  <label class="rhc-label" for="affIncome">Income (after tax)</label>
+                  <input class="rhc-text-input" id="affIncome" type="text" inputmode="numeric" autocomplete="off" placeholder="&euro; 300 / month" aria-describedby="affIncomeError">
+                  <div class="rhc-error" id="affIncomeError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Enter an amount, or 0</span></div>
+                </div>
+              </div>
+              <div class="aff-grp" data-aff hidden>
+                <h2 class="aff-h">Your expenses<button type="button" class="aff-info" aria-label="Why is this needed?" onclick="rivertyOpenSheet('rhcSheetAfford', this)"><svg viewBox="0 0 24 24" fill="none" stroke="#282828" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.9" stroke-linecap="round"/></svg></button></h2>
+                <div class="rhc-slot" data-aff hidden>
+                  <label class="rhc-label" for="affHousing">Your share of housing costs</label><span class="aff-hint">What you alone pay for mortgage, rent, utilities and fees</span>
+                  <input class="rhc-text-input" id="affHousing" type="text" inputmode="numeric" autocomplete="off" placeholder="&euro; 300 / month" aria-describedby="affHousingError">
+                  <div class="rhc-error" id="affHousingError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Enter an amount, or 0</span></div>
+                </div>
+                <div class="rhc-slot" data-aff hidden>
+                  <label class="rhc-label" for="affLoans">Loan payments</label><span class="aff-hint">e.g. car payments or personal loans</span>
+                  <input class="rhc-text-input" id="affLoans" type="text" inputmode="numeric" autocomplete="off" placeholder="&euro; 300 / month" aria-describedby="affLoansError">
+                  <div class="rhc-error" id="affLoansError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Enter an amount, or 0</span></div>
+                </div>
+              </div>
+              <div class="aff-grp" data-aff hidden>
+                <h2 class="aff-h">Your household<button type="button" class="aff-info" aria-label="Why is this needed?" onclick="rivertyOpenSheet('rhcSheetAfford', this)"><svg viewBox="0 0 24 24" fill="none" stroke="#282828" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.9" stroke-linecap="round"/></svg></button></h2>
+                <div class="rhc-slot" data-aff hidden>
+                  <label class="rhc-label" for="affMarital">Marital status</label>
+                  <div class="kyc-select"><select class="rhc-text-input" id="affMarital" required aria-describedby="affMaritalError"><option value="" selected disabled>Select an option</option></select><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="#282828" stroke-width="1.3"/></svg></div>
+                  <div class="rhc-error" id="affMaritalError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Select an option</span></div>
+                </div>
+                <div class="rhc-slot" data-aff hidden>
+                  <label class="rhc-label" for="affHousehold">How many people in your household</label>
+                  <div class="kyc-select"><select class="rhc-text-input" id="affHousehold" required aria-describedby="affHouseholdError"><option value="" selected disabled>Select an option</option></select><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="#282828" stroke-width="1.3"/></svg></div>
+                  <div class="rhc-error" id="affHouseholdError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Select an option</span></div>
+                </div>
+                <div class="rhc-slot">
+                  <label class="rhc-label" for="affChildren">How many children you financially support</label>
+                  <input class="rhc-text-input" id="affChildren" type="text" inputmode="numeric" autocomplete="off" aria-describedby="affChildrenError">
+                  <div class="rhc-error" id="affChildrenError" role="alert" hidden><svg viewBox="0 0 16 16" fill="none" stroke="#B00C15" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.2M8 10.8v.9"/></svg><span>Enter a number, or 0</span></div>
+                </div>
+              </div>
             </div>
-            <div class="rhc-bar"><button type="button" class="rhc-btn is-primary" onclick="kycConfirmDetails()">Confirm details</button></div>
+            <div class="rhc-bar"><button type="button" class="rhc-btn is-primary" id="kycConfirmBtn" onclick="kycConfirmDetails()">Confirm details</button></div>
           </div>
         </div>
       </div>
@@ -2761,6 +2894,52 @@
         </div>
       </div>
 
+      <div class="rhc-overlay" id="rhcSheetCreditInfo" hidden>
+        <div class="rhc-sheet" role="dialog" aria-modal="true" aria-labelledby="rhcCreditInfoTitle">
+          <h2 id="rhcCreditInfoTitle" style="margin-top:16px;">New rules since November 2026</h2>
+          <div class="rhc-info-body rhc-newrules">
+            <h3>What has changed</h3>
+            <ul>
+              <li>Paying later for a purchase is considered a credit</li>
+              <li>That means you need to accept a credit agreement to use our payment methods</li>
+            </ul>
+            <h3>What this means for you</h3>
+            <ul>
+              <li>We have assessed your creditworthiness</li>
+              <li>You get a credit limit from Riverty</li>
+              <li>You can use your credit limit for future purchases</li>
+              <li>When you pay an invoice, you can use that amount again for new purchases</li>
+            </ul>
+          </div>
+          <button type="button" class="rhc-btn is-primary" onclick="rivertyCloseSheet()">Got it</button>
+        </div>
+      </div>
+
+      <!-- Affordability: Why is this needed? (Figma 7:2081) -->
+      <div class="rhc-overlay" id="rhcSheetAfford" hidden>
+        <div class="rhc-sheet" role="dialog" aria-modal="true" aria-labelledby="rhcAffordTitle">
+          <h2 id="rhcAffordTitle" style="margin-top:16px;">Why is this needed?</h2>
+          <div class="rhc-info-body rhc-newrules">
+            <h3>What has changed</h3>
+            <ul>
+              <li>You may have to provide additional details about your finances the first time you pay with Riverty</li>
+              <li>You will get approved for a credit limit</li>
+              <li>You can use your credit limit for this purchase and future purchases</li>
+            </ul>
+            <h3>Why do we need so much information?</h3>
+            <ul>
+              <li>We only use these details to calculate the credit limit we can offer you</li>
+              <li>As a bank, we handle your personal information securely and in line with data protection laws.</li>
+            </ul>
+            <h3>Do all payment providers require these extra steps?</h3>
+            <ul>
+              <li>Yes, you will have to do this no matter which pay later provider you choose.</li>
+            </ul>
+          </div>
+          <button type="button" class="rhc-btn is-primary" onclick="rivertyCloseSheet()">Close</button>
+        </div>
+      </div>
+
       <div class="rhc-overlay" id="rhcSheetCancel" hidden>
         <div class="rhc-sheet" role="dialog" aria-modal="true" aria-labelledby="rhcCancelTitle">
           <button type="button" class="rhc-iconbtn rhc-sheet-close" aria-label="Close" onclick="rivertyCloseSheet()"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="#282828" stroke-width="1.5"/></svg></button>
@@ -2980,7 +3159,11 @@
         </div>
         <div class="field-group">
           <label class="toggle-row"><input type="checkbox" id="creditAgreementToggle"><span>Credit agreement</span></label>
-          <div class="field-hint">The shopper signs a credit agreement before the order is placed. Not for Direct Debit.</div>
+          <div class="field-hint">The shopper signs a credit agreement before the order is placed. Not for Direct Debit, and not for the 14-day invoice in Germany with grey label (exempt).</div>
+        </div>
+        <div class="field-group">
+          <label class="toggle-row"><input type="checkbox" id="affordabilityToggle"><span>Affordability</span></label>
+          <div class="field-hint">Austria and Germany only. For a shopper whose credit exposure with Riverty passes &euro;1,000: after Review your payment details, an &ldquo;One extra step&rdquo; page asks for income, expenses and household, with a &ldquo;Why is this needed?&rdquo; sheet. With standard due diligence it is one page together with nationality, place of birth and employment, before the ID check. Not for Direct Debit.</div>
         </div>
         <div class="field-group">
           <span class="field-label">Due diligence</span>
@@ -2989,7 +3172,7 @@
             <label><input type="radio" name="ddMode" value="standard" data-hint="A long flow: before paying, the shopper adds nationality, place of birth and source of income, then verifies their identity with ID and selfie (or the AusweisApp in Germany). On desktop this continues on the phone."><span>Standard</span></label>
           </div>
           <div class="field-hint" data-hint-for="ddMode"></div>
-          <div class="field-hint">Applies when a credit agreement is signed: Riverty methods with Credit agreement on, and Instalments always. Never Direct Debit.</div>
+          <div class="field-hint">Applies when a credit agreement is signed: Riverty methods with Credit agreement on, and Instalments always. Never Direct Debit, and never the 14-day invoice in Germany with grey label.</div>
         </div>
       </div>
     </details>
@@ -5774,6 +5957,29 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     rivertyCreditAgreement = e.target.checked;
   });
 
+  // Austria-only copy on the OTP page (Figma 0:6457): new body text, next steps, Send code, Back to cart.
+  // The new redirect screens (Figma 0:6361) apply to Austria, Germany and the Netherlands.
+  const RHC_NEW_MARKETS = ['AT', 'DE', 'NL'];
+  function rhcNewMarket(){ return RHC_NEW_MARKETS.includes(currentMarket); }
+  function rhcNewCredit(){ return rhcNewMarket(); }
+  // Germany, grey label, 14-day invoice: exempt from the credit rules, so there is never a credit
+  // agreement (or a credit notice). The shopper always ends on "Review your payment details".
+  function creditAgreementFor(methodId){
+    if (!rivertyCreditAgreement || methodId === 'directdebit') return false;
+    if (currentMarket === 'DE' && whiteLabelRiverty && methodId === 'invoice14') return false;
+    return true;
+  }
+  function rhcApplyMarketCopy(){
+    const at = rhcNewMarket();
+    document.querySelectorAll('#rivertyStage-phone [data-at-only]').forEach(el => { el.hidden = !at; });
+    document.getElementById('rivertyStage-phone').classList.toggle('is-new', at);
+    document.getElementById('rivertyStage-form').classList.toggle('is-new', at);
+    document.getElementById('rhcPhoneTitle').textContent = at ? 'Welcome to Riverty' : 'Continue to payment';
+    document.getElementById('rhcPhoneBody').textContent = at
+      ? 'Enter your mobile number to get an SMS verification code. We\u2019ll only use your number to confirm it\u2019s you.'
+      : 'Log in or create your Riverty account to complete your payment.';
+    document.getElementById('rhcPhoneContinue').textContent = at ? 'Send code' : 'Continue';
+  }
   function rhcPhoneValue(){
     const raw = document.getElementById('rhcPhoneInput').value.trim();
     return market().dial + ' ' + (raw || market().rhcPhone);
@@ -5794,7 +6000,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     requestOtp(phone);
     setTimeout(() => {
       btn.disabled = false;
-      btn.textContent = 'Continue';
+      btn.textContent = rhcNewMarket() ? 'Send code' : 'Continue';
       document.getElementById('rhcCodeTarget').textContent = phone;
       document.getElementById('rhcCodeInput').value = '';
       clearCodeError();
@@ -6114,7 +6320,14 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     document.getElementById('rhcMethodTagline').textContent = isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : copy.tagline;
     // Shoppers who will sign a credit agreement are told upfront. Instalments
     // has its own plan and agreement screens, so no toast there (as in Figma 68:15044).
-    document.getElementById('rhcCreditToast').hidden = !rivertyCreditAgreement || m.id === 'instalments' || m.id === 'directdebit';
+    const showCreditHint = creditAgreementFor(m.id) && m.id !== 'instalments';
+    // Austria: the hint moves from the payment card to a notice under the cards (Figma 0:6497).
+    document.getElementById('rhcCreditToast').hidden = !showCreditHint || rhcNewMarket();
+    // Austria/Germany/NL notice: a returning shopper has seen it and already signed a credit agreement,
+    // so only a new shopper gets it. Instalments are the exception: a new agreement every time (Pay in 3 is not).
+    const showCreditNotice = rhcNewMarket() && (m.id === 'instalments' || (showCreditHint && rivertyNewCustomer));
+    document.getElementById('rhcCreditNotice').hidden = !showCreditNotice;
+    rhcApplyMarketCopy();
     instalReset(m);
     document.getElementById('rhcCustomerEmail').textContent = c.email;
     document.getElementById('rhcCustomerPhone').textContent = c.mobilePhone;
@@ -6159,10 +6372,18 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     document.getElementById('rhcDobWrap').style.display = rivertySession.dobKnown ? 'none' : 'block';
 
     ddReset(m);
+    {
+      const atReview = rhcNewMarket() && m.id !== 'directdebit';
+      const back = document.getElementById('rhcFormBack');
+      if (atReview) {
+        document.getElementById('rhcFormTitle').textContent = 'Review your payment details';
+        back.hidden = false; back.dataset.atBack = '1';
+      } else { delete back.dataset.atBack; }
+    }
 
     // A first-time customer verifies a mobile number before the payment screen.
     if (rivertyNewCustomer) {
-      document.getElementById('rhcPhoneInput').value = market().rhcPhone;
+      document.getElementById('rhcPhoneInput').value = rhcNewMarket() ? '' : market().rhcPhone;
       document.getElementById('rhcCodeInput').value = '';
       clearCodeError();
       rivertyStage('phone');
@@ -6260,6 +6481,14 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     rivertyShowLoading();
     setTimeout(() => {
       if (!rivertySession) return; // cancelled while processing
+      // Affordability (Austria, Germany): one extra page between the review and the rest of the flow.
+      if (affordNeeded()) { affordStart(); return; }
+      rivertyAfterReview();
+    }, RIVERTY_TIMING.confirming);
+  }
+  function rivertyAfterReview(){
+    {
+      if (!rivertySession) return;
       // Unhappy path chosen in Customize: shown instead of the rest of the flow.
       if (unhappyScenario === 'error') {
         trace('PAGE', 'Technical error on Riverty hosted page', 'Error', null, { note: 'Demo scenario from Customize > Unhappy paths. The order stays open.' });
@@ -6272,13 +6501,69 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
       }
       // Instalments is a credit product: the agreement is always signed.
       // Direct debit is not a credit product: never a credit agreement.
-      if ((rivertyCreditAgreement && rivertySession.methodId !== 'directdebit') || rivertySession.methodId === 'instalments') { rivertyShowCreditAgreement(); return; }
+      if (creditAgreementFor(rivertySession.methodId) || rivertySession.methodId === 'instalments') { rivertyShowCreditAgreement(); return; }
       // Pay in 3 (NL) always verifies the bank account, with or without the credit agreement.
       if (pennyDropNeeded()) { rivertyStage('mandate'); return; }
       RivertyMockApi.hostedPageResult(rivertySession.orderNumber, 'Accepted');
       rivertyReturnToMerchant();
-    }, RIVERTY_TIMING.confirming);
+    }
   }
+
+  // ---------- Affordability (Austria and Germany, Figma 7:2031) ----------
+  // For a shopper whose credit exposure with Riverty passes 1,000 euros. It expands the
+  // additional details page: income, expenses and household. Simplified due diligence
+  // asks only that; standard due diligence adds nationality, place of birth and
+  // employment on the same page, before the ID check, so it is asked once.
+  const AFFORD_MARKETS = ['AT', 'DE'];
+  let affordability = false;
+  function setAffordability(v){
+    affordability = !!v;
+    document.getElementById('affordabilityToggle').checked = affordability;
+  }
+  document.getElementById('affordabilityToggle').addEventListener('change', (e) => setAffordability(e.target.checked));
+  function affordApplies(){
+    const s = rivertySession;
+    return !!s && affordability && AFFORD_MARKETS.includes(currentMarket) && s.methodId !== 'directdebit';
+  }
+  function affordNeeded(){ return affordApplies() && !rivertySession.affordDone; }
+  const AFF_MONEY = ['affIncome', 'affHousing', 'affLoans'];
+  const AFF_ALL = ['affIncome', 'affHousing', 'affLoans', 'affMarital', 'affHousehold', 'affChildren'];
+  const AFF_MARITAL = ['Single', 'Married', 'Registered partnership', 'Divorced', 'Widowed'];
+  const AFF_HOUSEHOLD = ['1', '2', '3', '4', '5', '6 or more'];
+  // Shows or hides the pieces of the additional details page for what applies now.
+  function kycRender(std, aff){
+    kyc.std = std; kyc.aff = aff;
+    document.querySelectorAll('#rivertyStage-kycDetails [data-aff]').forEach(el => { el.hidden = !aff; });
+    document.getElementById('kycGrpAbout').hidden = !std;
+    document.getElementById('kycSlotIncome').hidden = !std;
+    document.getElementById('kycTitle').textContent = aff ? 'One extra step' : 'Complete your information';
+    document.getElementById('kycSub').textContent = aff
+      ? 'Pay later is now considered a credit in the EU. You apply once and then can use Riverty like usual.'
+      : 'We need a few more details to continue with your purchase';
+    document.getElementById('kycIncomeLabel').textContent = aff ? 'Employment' : 'Primary source of income';
+    document.getElementById('kycConfirmBtn').textContent = aff ? 'Submit' : 'Confirm details';
+    const m = document.getElementById('affMarital');
+    if (m.options.length === 1) {
+      AFF_MARITAL.forEach(v => m.add(new Option(v, v)));
+      AFF_HOUSEHOLD.forEach(v => document.getElementById('affHousehold').add(new Option(v, v)));
+    }
+    AFF_ALL.forEach(id => { document.getElementById(id).value = ''; });
+  }
+  function affordStart(){
+    kycBump();
+    kycRender(false, true);
+    kycSetErrors({});
+    trace('PAGE', 'Credit assessment: affordability', 'Required', null, {
+      note: 'Demo setting (Customize > Riverty flow > Affordability). Credit exposure with Riverty passes 1,000 euros, so the shopper shares income, expenses and household.'
+    });
+    rivertyStage('kycDetails');
+  }
+  AFF_MONEY.concat(['affChildren']).forEach(id => document.getElementById(id).addEventListener('input', (e) => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, id === 'affChildren' ? 2 : 6);
+    if (d !== e.target.value) e.target.value = d;
+    e.target.classList.remove('is-error'); document.getElementById(id + 'Error').hidden = true;
+  }));
+  ['affMarital', 'affHousehold'].forEach(id => document.getElementById(id).addEventListener('change', (e) => { e.target.classList.remove('is-error'); document.getElementById(id + 'Error').hidden = true; }));
 
   // ---------- Standard due diligence (Figma 89:14605) ----------
   // When a credit agreement is signed, the credit assessment decides between
@@ -6298,7 +6583,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   function sddApplies(){
     const s = rivertySession;
     return !!s && dueDiligence === 'standard' && s.methodId !== 'directdebit'
-      && (rivertyCreditAgreement || s.methodId === 'instalments');
+      && (creditAgreementFor(s.methodId) || s.methodId === 'instalments');
   }
   function sddNeeded(){ return sddApplies() && !rivertySession.sddDone; }
 
@@ -6341,6 +6626,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     }
     ['kycNationality', 'kycIncome'].forEach(id => { document.getElementById(id).value = ''; });
     document.getElementById('kycBirthplace').value = '';
+    kycRender(true, affordNeeded());
     kycSetErrors({});
     trace('PAGE', 'Credit assessment: standard due diligence', 'Required', null, {
       note: 'Demo setting (Customize > Riverty flow > Due diligence). The shopper verifies their identity before paying.'
@@ -6348,7 +6634,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     rivertyStage('kycDetails');
   }
   function kycSetErrors(errs){
-    [['kycNationality', 'kycNationalityError'], ['kycBirthplace', 'kycBirthplaceError'], ['kycIncome', 'kycIncomeError']].forEach(([f, e]) => {
+    ['kycNationality', 'kycBirthplace', 'kycIncome'].concat(AFF_ALL).map(f => [f, f + 'Error']).forEach(([f, e]) => {
       const bad = !!errs[f];
       document.getElementById(f).classList.toggle('is-error', bad);
       document.getElementById(f).setAttribute('aria-invalid', String(bad));
@@ -6361,11 +6647,27 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   function kycConfirmDetails(){
     if (!rivertySession) return;
     const v = id => document.getElementById(id).value.trim();
-    const errs = { kycNationality: !v('kycNationality'), kycBirthplace: !v('kycBirthplace'), kycIncome: !v('kycIncome') };
+    const errs = {};
+    if (kyc.std) Object.assign(errs, { kycNationality: !v('kycNationality'), kycBirthplace: !v('kycBirthplace'), kycIncome: !v('kycIncome') });
+    if (kyc.aff) AFF_ALL.forEach(id => { errs[id] = !v(id); });
     kycSetErrors(errs);
     const first = Object.keys(errs).find(k => errs[k]);
     if (first) { document.getElementById(first).focus({ preventScroll:true }); document.getElementById(first).scrollIntoView({ behavior:'smooth', block:'center' }); return; }
-    trace('PAGE', 'Additional details for due diligence', 'Submitted', null, {
+    if (kyc.aff) {
+      rivertySession.affordDone = true;
+      trace('PAGE', 'Affordability details', 'Submitted', null, {
+        ...(kyc.std ? { nationality: v('kycNationality'), placeOfBirth: v('kycBirthplace'), employment: v('kycIncome') } : {}),
+        incomeAfterTaxPerMonth: +v('affIncome'), housingCostsPerMonth: +v('affHousing'), loanPaymentsPerMonth: +v('affLoans'),
+        maritalStatus: v('affMarital'), peopleInHousehold: v('affHousehold'), financiallySupportedChildren: +v('affChildren'),
+        note: 'Customer action on Riverty hosted page. Not a merchant call.'
+      });
+      // Simplified due diligence: nothing more to verify, back to the rest of the flow.
+      if (!kyc.std) {
+        rivertyShowLoading();
+        kycLater(() => rivertyAfterReview(), RIVERTY_TIMING.confirming);
+        return;
+      }
+    } else trace('PAGE', 'Additional details for due diligence', 'Submitted', null, {
       nationality: v('kycNationality'), placeOfBirth: v('kycBirthplace'), primarySourceOfIncome: v('kycIncome'),
       note: 'Customer action on Riverty hosted page. Not a merchant call.'
     });
@@ -6688,6 +6990,15 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     document.getElementById('rhcDetailsBack').hidden = true;
     rivertyStage('form');
   }
+  // Austria (Figma 7:1909): the review page has a back arrow. It goes back to the code
+  // step for a new shopper, otherwise back to the shop. Direct debit keeps its own back.
+  function rhcFormBackClick(){
+    if (document.getElementById('rhcFormBack').dataset.atBack) {
+      if (rivertyNewCustomer) rivertyStage('code'); else rivertyConfirmCancel();
+      return;
+    }
+    ddBackToDetails();
+  }
   function ddBackToDetails(){
     if (!rivertySession) return;
     document.getElementById('rhcFormBack').hidden = true;
@@ -6863,13 +7174,44 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // whole €1,000 above the basket.
   function rivertyCreditLimitCents(){
     const total = orderTotals().total;
+    // New markets: a little above the basket, never more than €100 over (so well under €999), floor €200.
+    if (rhcNewCredit()) return Math.max(20000, (Math.floor(total / 10000) + 1) * 10000);
     const TIERS = [[10000, 20000], [50000, 50000], [100000, 100000], [200000, 200000], [300000, 300000]];
     for (const [ceiling, limit] of TIERS) if (total < ceiling) return limit;
     return (Math.floor(total / 100000) + 1) * 100000;
   }
   function rivertyShowCreditAgreement(){
     const plan = rivertySession && rivertySession.methodId === 'instalments' ? rivertySession.plan : null;
-    document.getElementById('rhcCaIntro').textContent = plan
+    const at = rhcNewCredit() && !plan;
+    const atChan = rhcNewCredit();
+    // Austria: In App replaces Letter.
+    RHC_CHANNELS[1] = atChan ? { value:'InApp', label:'In the Riverty App', optId:'rhcChannelOpt-letter' } : { value:'Letter', label:'Letter', optId:'rhcChannelOpt-letter' };
+    document.getElementById('rhcChannelOpt-letter').textContent = RHC_CHANNELS[1].label;
+    document.getElementById('rivertyStage-credit').classList.toggle('is-new', at);
+    document.getElementById('rhcCaTitle').textContent = at ? 'Complete your purchase' : 'Agree and complete purchase';
+    document.getElementById('rhcCaTodayRow').hidden = !at;
+    document.getElementById('rhcCaDueRow').hidden = !at;
+    document.getElementById('rhcCaDiv').hidden = !at;
+    document.getElementById('rhcCaFuture').hidden = !at;
+    document.getElementById('rhcCaApr').hidden = !at;
+    document.getElementById('rhcCaPill').hidden = at;
+    document.getElementById('rhcCaDocs').hidden = at;
+    document.getElementById('rhcCaSelectCard').hidden = at;
+    document.getElementById('rhcCaRadioCard').hidden = !at;
+    if (at) {
+      const days = (RIVERTY_HOSTED_COPY[rivertySession.methodId] || {}).days;
+      const pi3 = rivertySession.methodId === 'payin3';
+      document.getElementById('rhcCaDueLabel').textContent = days ? `Due in ${days} days` : (rivertySession.methodId === 'invoicemonthly' ? 'Due next month' : (pi3 ? 'Due at shipment' : 'Due in 30 days'));
+      // Pay in 3: the first instalment is paid once the order is shipped.
+      document.getElementById('rhcCaDueAmt').textContent = money(pi3 ? Math.floor(orderTotals().total / 3) : orderTotals().total);
+      document.getElementById('rhcCaTodayAmt').textContent = money(0);
+      document.getElementById('rhcCaConsent').innerHTML = 'By clicking &ldquo;Agree and complete&rdquo;, you agree to the terms and conditions of your credit agreement with Riverty Bank S.A. and that you have reviewed the downloadable <span class="rhc-link">Standard European Consumer Credit Information</span> and the preview of the <span class="rhc-link">credit agreement</span>.';
+    } else {
+      document.getElementById('rhcCaConsent').innerHTML = 'By clicking &ldquo;Agree and complete&rdquo;, you agree, on your own behalf, to the terms and conditions of your credit agreement with Riverty Bank S.A.';
+    }
+    if (at) {
+      document.getElementById('rhcCaIntro').innerHTML = 'Accept the credit agreement to complete your purchase. You\u2019ll only have to do this once. <button type="button" class="rhc-linkbtn" onclick="rivertyOpenSheet(\'rhcSheetCreditInfo\', this)">Why is this needed?</button>';
+    } else document.getElementById('rhcCaIntro').textContent = plan
       ? 'We have assessed your creditworthiness and can offer you the instalment plan below. Your order will be placed once you accept the credit agreement.'
       : 'We have assessed your creditworthiness and can offer you the credit limit below for this and future purchases. Your order will be placed once you accept the credit agreement.';
     document.getElementById('rhcCaLabel').textContent = plan ? 'Credit amount' : 'Credit limit';
@@ -6885,6 +7227,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   function setChannel(i){
     rhcChannelIndex = i;
     document.getElementById('rhcChannelValue').textContent = RHC_CHANNELS[i].label;
+    document.querySelectorAll('input[name="rhcChannelRadio"]').forEach((r, n) => { r.checked = n === i; });
     RHC_CHANNELS.forEach((c, n) => document.getElementById(c.optId).setAttribute('aria-selected', String(n === i)));
   }
   function highlightChannel(i){
@@ -6929,6 +7272,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     if (!rhcChannelList.hidden && !rhcChannelSel.contains(e.target)) closeChannelList(false);
   });
 
+  document.querySelectorAll('input[name="rhcChannelRadio"]').forEach(r => r.addEventListener('change', () => setChannel(+r.value)));
   function rivertyAgreeCredit(){
     if (!rivertySession) return;
     const btn = document.getElementById('rhcAgreeBtn');
@@ -7192,6 +7536,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     if (rivertyPasskey) params.set('passkey', '1');
     if (rivertyCreditAgreement) params.set('credit', '1');
     if (dueDiligence === 'standard') params.set('dd', 'standard');
+    if (affordability) params.set('afford', '1');
     if (unhappyScenario) params.set('unhappy', unhappyScenario);
     if (currentMarket !== 'NL') params.set('market', currentMarket.toLowerCase());
     if (offIds.length) params.set('off', offIds.join(','));
@@ -7226,6 +7571,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     setShopperType(params.get('newuser') === '1' ? 'new' : (params.get('iban') === '1' ? 'iban' : (params.get('passkey') === '1' ? 'passkey' : 'returning')));
     rivertyCreditAgreement = params.get('credit') === '1';
     setDueDiligence(params.get('dd'));
+    setAffordability(params.get('afford') === '1');
     setUnhappy(params.get('unhappy') || '');
     const mkParam = (params.get('market') || '').toUpperCase();
     currentMarket = MARKETS[mkParam] ? mkParam : 'NL';
@@ -7337,6 +7683,63 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // bump the version by 0.01, set the UTC timestamp, the person who made the
   // change and a short list of what changed. The Customize panel shows it.
   const VERSION_HISTORY = [
+    {
+      version: '0.51',
+      date: '2026-12-07T08:53:00Z',
+      author: '',
+      changes: [
+        'New Customize > Riverty flow > Affordability toggle (Austria and Germany, Figma 7:2031). After Review your payment details an "One extra step" page asks for income, expenses and household, with a "Why is this needed?" sheet. Simplified due diligence asks only that; standard due diligence shows nationality, place of birth and employment on the same page before the ID check. Not for Direct Debit. Saved in the merchant link as afford=1.',
+        'Review page: the "Pay later is now a credit in the EU" notice is for new shoppers only. A returning shopper has seen it and already signed a credit agreement. Instalments always show it, as a new agreement is signed every time (Pay in 3 does not).'
+      ]
+    },
+    {
+      version: '0.50',
+      date: '2026-12-06T19:00:00Z',
+      author: '',
+      changes: [
+        'Review page and credit agreement page (Austria, Germany, Netherlands) matched to the exact Figma values (7:1909, 7:3444): bordered cards without shadow, 14px labels, title spacing, radio rows, divider and note spacing, the credit notice border, padding and text colour.',
+      ]
+    },
+    {
+      version: '0.49',
+      date: '2026-12-06T18:00:00Z',
+      author: '',
+      changes: [
+        'OTP page (Austria, Germany, Netherlands) matched to Figma 7:1869: the title sits 8px above the body text, the Next steps use the Figma icons (phone with shield, cart, circled check) at 16px with 16px gaps, and the mobile number field starts empty. Send code still works with an empty field.',
+      ]
+    },
+    {
+      version: '0.48',
+      date: '2026-12-06T17:00:00Z',
+      author: '',
+      changes: [
+        'The new OTP page, review page, credit notice and credit agreement now also apply to Germany and the Netherlands, not only Austria.',
+        'Germany, grey label, 14-day invoice: exempt from the credit rules, so there is no credit agreement, no credit notice and no standard due diligence. The shopper always ends on "Review your payment details".',
+        'Netherlands, Pay in 3, credit agreement: the due row reads "Due at shipment" and shows the first instalment, which is paid once the order is shipped.',
+        'Austria, grey label, 14-day invoice: uses the new credit agreement page (confirmed).',
+      ]
+    },
+    {
+      version: '0.47',
+      date: '2026-12-06T16:00:00Z',
+      author: '',
+      changes: [
+        'Austria, OTP page: the title is "Welcome to Riverty" and the privacy consent line is added above Send code (Figma 7:1869).',
+        'Austria, review page: the title is "Review your payment details" and a back arrow is shown (Figma 7:1909).',
+        'Austria, credit agreement follows the new Figma 7:3444: "Accept the credit agreement to complete your purchase. You\u2019ll only have to do this once. Why is this needed?", rows Due today / Due in X days, a divider, Credit limit with the 0% APR line and the note that the limit can be higher than this purchase, and the choice Email (with PDF) or In the Riverty App. The sheet wording is updated to match.',
+      ]
+    },
+    {
+      version: '0.46',
+      date: '2026-12-06T14:45:00Z',
+      author: '',
+      changes: [
+        'Austria, redirect to Riverty, OTP page: new body text, a "Next steps" list (Confirm your mobile number, Review your purchase, Place order), the button reads "Send code", and a "Back to cart" link returns to the shop (Figma 0:6457).',
+        'Austria, review page: the credit hint inside the payment card is replaced by a "Pay later is now a credit in the EU" notice under the cards (Figma 0:6497).',
+        'Austria, credit agreement: new title "Complete your purchase", intro with a "Learn more" sheet, a "Due in X days" row above the credit limit, the delivery choice is Email (with PDF) or In App as radio buttons, and the consent line now links the Standard European Consumer Credit Information and the agreement preview (Figma 0:6521).',
+        'Austria, credit limit: always above the basket by a little, never more than €100 over, minimum €200.',
+      ]
+    },
     {
       version: '0.45',
       date: '2026-12-01T15:00:00Z',
@@ -7595,7 +7998,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const on = availableMethods().length;
     set('cfgSumPayments', `${MARKETS[currentMarket].label}, ${on} method${on === 1 ? '' : 's'} on${whiteLabelRiverty ? ', grey label' : ''}`);
     const shopper = rivertyNewCustomer ? 'new' : (rivertyIbanOnFile ? 'iban' : (rivertyPasskey ? 'passkey' : 'returning'));
-    set('cfgSumFlow', `${SHOPPER_SHORT[shopper]}, ${DOB_SHORT[dobMode]}${rivertyCreditAgreement ? ', credit agreement' : ''}${dueDiligence === 'standard' ? ', standard DD' : ''}`);
+    set('cfgSumFlow', `${SHOPPER_SHORT[shopper]}, ${DOB_SHORT[dobMode]}${rivertyCreditAgreement ? ', credit agreement' : ''}${dueDiligence === 'standard' ? ', standard DD' : ''}${affordability ? ', affordability' : ''}`);
     set('cfgSumUnhappy', UNHAPPY_SHORT[unhappyScenario] || 'Off');
     document.querySelectorAll('[data-hint-for]').forEach(h => {
       const r = document.querySelector(`input[name="${h.dataset.hintFor}"]:checked`);
@@ -7675,7 +8078,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     document.getElementById('rhcFlag').innerHTML = mk.flag;
     document.getElementById('rhcDial').textContent = mk.dial;
     document.getElementById('rhcCountryCode').setAttribute('aria-label', `Country code ${mk.dial}, ${mk.label}`);
-    document.getElementById('rhcPhoneInput').value = mk.rhcPhone;
+    document.getElementById('rhcPhoneInput').value = RHC_NEW_MARKETS.includes(mk.code) ? '' : mk.rhcPhone;
   }
   function selectMarket(code){
     if (!MARKETS[code] || code === currentMarket) return;
