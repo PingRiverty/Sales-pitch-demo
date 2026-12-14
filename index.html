@@ -7,7 +7,7 @@
 <link id="favicon" rel="icon" type="image/svg+xml" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Demo version: see VERSION_HISTORY in the script (current V0.53) -->
+<!-- Demo version: see VERSION_HISTORY in the script (current V0.55) -->
 <!-- Riverty pages: GT Ultra Median and SF Pro Text, embedded as subset WOFF2 in the stylesheet below. Never merchant-driven. -->
 <!-- Merchant fonts: href replaced at runtime from merchantConfig.fonts.href -->
 <link id="merchantFonts" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1239,7 +1239,7 @@
   .toggle-row.is-fixed{cursor:default;}
   .toggle-row .cfg-pm-note{color:var(--ink-soft);}
   /* Sticky footer: Apply is always in reach, even with a section open */
-  .cfg-foot{display:flex; align-items:center; gap:16px; background:#fff;}
+  .cfg-foot{display:flex; align-items:center; justify-content:center; gap:16px; background:#fff;}
   .cfg-foot .btn{flex:1; border-radius:var(--btn-radius);}
   .cfg-foot .reset-link{margin:0; white-space:nowrap; font-size:13px;}
   .cfg-tab-dot[hidden]{display:none;}
@@ -3240,7 +3240,7 @@
     </details>
     <section class="cfg-link" aria-labelledby="cfgLinkTitle">
       <span class="field-label" id="cfgLinkTitle">Merchant link</span>
-      <p class="field-hint">A locked link that opens this exact setup, logo included. The merchant can walk the journey and switch Desktop/Mobile, but can't open Customize or the API trace. No need to apply first.</p>
+      <p class="field-hint">A locked link that opens this exact setup, logo included. The merchant can walk the journey and switch Desktop/Mobile, but can't open Customize or the API trace.</p>
       <button type="button" class="btn btn-outline btn-block" id="copyMerchantLinkBtn">Copy merchant link</button>
       <div class="cfg-link-out" id="merchantLinkOut" hidden>
         <textarea id="merchantLinkText" rows="3" readonly aria-label="Merchant link"></textarea>
@@ -3249,7 +3249,6 @@
     </section>
   </div>
   <div class="drawer-foot cfg-foot">
-    <button class="btn btn-primary" id="applyConfigBtn">Apply changes</button>
     <button class="reset-link" id="resetBrand">Reset all settings</button>
   </div>
 </aside>
@@ -3793,9 +3792,9 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
 
   // ---------- Page link: plain settings or a merchant link (V0.35) ----------
   // Settings arrive three ways and are merged in this order:
-  //   ?style=bold&market=de...  the readable link Customize > Apply makes
-  //   #logo=...                 the uploaded logo after Apply (kept after # so
-  //                             the server never sees a long URL)
+  //   ?style=bold&market=de...  a hand-written or bookmarked link in this shape
+  //   #logo=...                 an uploaded logo, if a link carries one (kept
+  //                             after # so the server never sees a long URL)
   //   #j=<token>                a merchant link: all settings, the logo and
   //                             lock=1, scrambled (base64url of the query) so
   //                             the link isn't obviously editable. Not
@@ -5800,14 +5799,16 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     }
     return `<div class="wl-attribution"><img src="${RIVERTY_ATTRIBUTION}" alt="Payments with Riverty"></div>`;
   }
-  // Grey-label 14-day invoice in Germany and Austria has its own name and
-  // tagline, on the merchant checkout and on the Riverty page alike. Branded
-  // DE/AT and other markets keep "14-day Invoice" / "Buy now, pay in 14 days".
+  // Grey-label 14-day invoice in Germany and Austria shares the name "Pay in
+  // 14 days", on the merchant checkout and on the Riverty page alike. The
+  // tagline differs: Germany alone says "Pay after receiving your order";
+  // Austria keeps the standard "Buy now, pay in 14 days". Branded DE/AT and
+  // other markets keep "14-day Invoice" / "Buy now, pay in 14 days".
   const DACH_GREY_INVOICE14_LABEL = 'Pay in 14 days';
-  const DACH_GREY_INVOICE14_TAGLINE = 'Pay after receiving your order';
+  const DE_GREY_INVOICE14_TAGLINE = 'Pay after receiving your order';
   function isDachGreyInvoice14(id){ return id === 'invoice14' && DACH_MARKETS.includes(currentMarket) && whiteLabelRiverty; }
   function methodLabel(m){ return isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_LABEL : m.label; }
-  function methodSubtitle(m){ return isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : m.subtitle; }
+  function methodSubtitle(m){ return (isDachGreyInvoice14(m.id) && currentMarket === 'DE') ? DE_GREY_INVOICE14_TAGLINE : m.subtitle; }
   let whiteLabelRiverty = false;
   function setWhiteLabel(on){
     whiteLabelRiverty = !!on;
@@ -6473,7 +6474,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     updateRhcMerchantLines();
     document.querySelectorAll('[data-rhc-lines]').forEach(el => { el.innerHTML = rivertyOrderLinesHTML(); });
     document.getElementById('rhcMethodTitle').textContent = copy.title;
-    document.getElementById('rhcMethodTagline').textContent = isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : copy.tagline;
+    document.getElementById('rhcMethodTagline').textContent = (isDachGreyInvoice14(m.id) && currentMarket === 'DE') ? DE_GREY_INVOICE14_TAGLINE : copy.tagline;
     // Shoppers who will sign a credit agreement are told upfront. Instalments
     // has its own plan and agreement screens, so no toast there (as in Figma 68:15044).
     const showCreditHint = creditAgreementFor(m.id) && m.id !== 'instalments';
@@ -7809,15 +7810,6 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   });
 
   function pageBaseUrl(){ return window.location.href.split(/[?#]/)[0]; }
-  document.getElementById('applyConfigBtn').addEventListener('click', () => {
-    trackEvent('customize_applied', { style: sfStyle, market: currentMarket, checkout: sfCheckout, grey_label: whiteLabelRiverty });
-    const logoParams = new URLSearchParams();
-    if (logoLinkData) logoParams.set('logo', logoLinkData);
-    if (rhcLogoLinkData) logoParams.set('rhclogoimg', rhcLogoLinkData);
-    if (orderIconLinkData) logoParams.set('ordericonimg', orderIconLinkData);
-    const logoPart = [...logoParams.keys()].length ? '#' + logoParams.toString() : '';
-    window.location.href = pageBaseUrl() + '?' + buildConfigQuery() + logoPart;
-  });
   document.getElementById('resetBrand').addEventListener('click', () => {
     if (window.location.search || window.location.hash) window.location.href = pageBaseUrl();
     else window.location.reload();
@@ -7851,6 +7843,22 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // bump the version by 0.01, set the UTC timestamp, the person who made the
   // change and a short list of what changed. The Customize panel shows it.
   const VERSION_HISTORY = [
+    {
+      version: '0.55',
+      date: '2026-12-14T00:00:00Z',
+      author: '',
+      changes: [
+        'Removed the "Apply changes" button. Every Customize control already applied live; the button only reloaded the page, which could leave it looking stuck. "Copy merchant link" and "Reset all settings" are unchanged.'
+      ]
+    },
+    {
+      version: '0.54',
+      date: '2026-12-14T00:00:00Z',
+      author: '',
+      changes: [
+        'Fixed: Austria’s grey-label 14-day invoice keeps the standard tagline "Buy now, pay in 14 days" on the checkout and the Riverty page. Only Germany’s grey-label 14-day invoice uses "Pay after receiving your order". Both still share the "Pay in 14 days" name.'
+      ]
+    },
     {
       version: '0.53',
       date: '2026-12-14T00:00:00Z',
