@@ -7,7 +7,7 @@
 <link id="favicon" rel="icon" type="image/svg+xml" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Demo version: see VERSION_HISTORY in the script (current V0.45) -->
+<!-- Demo version: see VERSION_HISTORY in the script (current V0.53) -->
 <!-- Riverty pages: GT Ultra Median and SF Pro Text, embedded as subset WOFF2 in the stylesheet below. Never merchant-driven. -->
 <!-- Merchant fonts: href replaced at runtime from merchantConfig.fonts.href -->
 <link id="merchantFonts" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -611,6 +611,15 @@
   .rhc-url b{font-weight:500; color:var(--r-ink);}
   .rhc-header{display:grid; grid-template-columns:36px 1fr 36px; align-items:center; height:56px; padding:12px 16px;}
   .rhc-logo{grid-column:2; grid-row:1; justify-self:center; width:117px; height:14px; display:block;}
+  /* Merchant logo/wordmark standing in for the Riverty wordmark (Customize >
+     Brand > Logo on the Riverty redirect page). Needs more height than the
+     thin Riverty mark, so it is sized by height with a width cap instead. */
+  img.rhc-logo.is-merchant{width:auto; max-width:140px; height:28px; object-fit:contain;}
+  .rhc-logo.is-merchant.rhc-logo-initials{
+    width:28px; height:28px; border-radius:50%; background:var(--brand-primary, #2E4BFF); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;
+    font-family:var(--font-display); letter-spacing:0;
+  }
   .rhc-iconbtn{
     width:36px; height:36px; border-radius:40px; border:none; background:none; padding:0; cursor:pointer;
     display:flex; align-items:center; justify-content:center; grid-column:3; grid-row:1;
@@ -643,6 +652,10 @@
     width:36px; height:36px; border-radius:32px; overflow:hidden; flex-shrink:0; background:#44443D; color:#fff;
     display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:600;
   }
+  /* An uploaded logo is usually a dark mark on a transparent background: the
+     dark fallback (for initials, light-on-dark) would show through as a muddy
+     halo, so a logo gets a light backing instead, as upload previews elsewhere do. */
+  .rhc-avatar.has-img{background:var(--r-surface);}
   .rhc-avatar img{width:100%; height:100%; object-fit:cover; display:block;}
   .rhc-avatar.is-riverty{background:var(--r-green);}
   .rhc-avatar.is-riverty svg{width:22.5px; height:22.5px;}
@@ -3068,6 +3081,41 @@
           <input type="text" class="option-select" id="storeNameInput" placeholder="Store name" title="Follows the category until you type your own">
         </div>
       </div>
+      <div class="field-group" id="rhcLogoGroup">
+        <span class="field-label">Logo on the Riverty redirect page</span>
+        <div class="cfg-choices" role="radiogroup" aria-label="Logo on the Riverty redirect page">
+        <label class="cfg-choice"><input type="radio" name="rhcLogoMode" value="riverty" data-hint="The Riverty wordmark, as today." checked><span>Riverty</span></label>
+        <label class="cfg-choice"><input type="radio" name="rhcLogoMode" value="merchant" data-hint="The logo above, unless a different one is uploaded just for this page below."><span>Merchant logo</span></label>
+        </div>
+        <div class="field-hint" data-hint-for="rhcLogoMode"></div>
+        <div class="cfg-brand-row" id="rhcLogoUploadRow" style="display:none;">
+          <label class="cfg-logo" title="Upload a different logo for the redirect page only (PNG or SVG)" aria-label="Upload a logo for the redirect page">
+            <div class="upload-preview" id="rhcLogoPreview"></div>
+            <span class="cfg-logo-edit" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></span>
+            <input type="file" accept="image/*" id="rhcLogoInput" style="display:none;">
+          </label>
+          <div class="cfg-name">
+            <span class="field-hint">Optional. Empty reuses the logo above.</span>
+            <button type="button" class="reset-link" id="rhcLogoClearBtn" hidden>Remove, reuse the logo above</button>
+          </div>
+        </div>
+        <div class="field-hint">Only the header mark changes: the page itself stays Riverty&rsquo;s, hosted and operated by Riverty.</div>
+      </div>
+      <div class="field-group" id="orderIconGroup">
+        <span class="field-label">Icon in Order details (Riverty redirect page)</span>
+        <div class="cfg-brand-row">
+          <label class="cfg-logo" title="Upload an icon for Order details on the redirect page (PNG or SVG)" aria-label="Upload an Order details icon">
+            <div class="upload-preview" id="orderIconPreview"></div>
+            <span class="cfg-logo-edit" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></span>
+            <input type="file" accept="image/*" id="orderIconInput" style="display:none;">
+          </label>
+          <div class="cfg-name">
+            <span class="field-hint">Optional. Empty reuses the logo above, then initials.</span>
+            <button type="button" class="reset-link" id="orderIconClearBtn" hidden>Remove, reuse the logo above</button>
+          </div>
+        </div>
+        <label class="toggle-row"><input type="checkbox" id="rhcShowNameToggle" checked><span>Show the merchant name next to it</span></label>
+      </div>
       <div class="field-group" id="verticalPickerGroup">
         <span class="field-label">Category</span>
         <div class="pm-grid cfg-grid" id="verticalPicker"></div>
@@ -4473,6 +4521,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     }
     document.title = MERCHANT ? `${name} | Checkout demo` : `${name} | Everyday essentials, made to last`;
     renderFooterShopColumn();
+    applyRhcLogoMode();
   }
   function updateFavicon(initials){
     if (MERCHANT && MERCHANT.store && MERCHANT.store.faviconUrl) return;
@@ -4629,8 +4678,10 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     renderCatalog();
     renderStorefrontNav();
   }
-  document.getElementById('storeNameInput').addEventListener('input', () => {
-    nameCustomized = true;
+  document.getElementById('storeNameInput').addEventListener('input', (e) => {
+    const typed = e.target.value.trim();
+    nameCustomized = !!typed;
+    applyStoreName(typed || VERTICAL_NAMES[currentVertical]);
   });
   document.getElementById('catalogSearch').addEventListener('input', (e) => {
     catalogSearch = e.target.value;
@@ -5630,9 +5681,109 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     renderPaymentMethods();
   }));
 
+  // Logo shown in the header of the Riverty-hosted page: Riverty's own
+  // wordmark (default), or the merchant's logo/wordmark/initials, the same
+  // mark shown at the merchant's own checkout. The page itself, and its
+  // domain, stay Riverty's either way.
+  let rhcLogoMode = 'riverty';
+  // The main merchant logo (above), unless a logo dedicated to the redirect
+  // page was uploaded in #rhcLogoPreview, which then wins just for this spot.
+  function mainLogoImg(){
+    const wordmark = document.body.classList.contains('has-wordmark') ? document.getElementById('logoWordmark') : null;
+    const source = wordmark && wordmark.querySelector('img') ? wordmark : document.getElementById('logoMark');
+    return source && source.querySelector('img');
+  }
+  function rhcLogoMarkup(){
+    if (rhcLogoMode === 'merchant') {
+      const own = document.querySelector('#rhcLogoPreview img');
+      const img = own || mainLogoImg();
+      if (img && img.src) return `<img class="rhc-logo is-merchant" src="${img.src}" alt="${cleanText(storeName)}">`;
+      return `<span class="rhc-logo is-merchant rhc-logo-initials" role="img" aria-label="${cleanText(storeName)}">${initialsOf(storeName)}</span>`;
+    }
+    return '<svg class="rhc-logo" viewBox="0 0 117 14" role="img" aria-label="Riverty"><use href="#rhcLogoSym"/></svg>';
+  }
+  function applyRhcLogoMode(){
+    const markup = rhcLogoMarkup();
+    document.querySelectorAll('.rhc-logo').forEach(el => { el.outerHTML = markup; });
+  }
+  function setRhcLogoMode(mode){
+    rhcLogoMode = mode === 'merchant' ? 'merchant' : 'riverty';
+    const r = document.querySelector(`input[name="rhcLogoMode"][value="${rhcLogoMode}"]`);
+    if (r) r.checked = true;
+    document.getElementById('rhcLogoUploadRow').style.display = rhcLogoMode === 'merchant' ? 'flex' : 'none';
+    applyRhcLogoMode();
+  }
+  document.querySelectorAll('input[name="rhcLogoMode"]').forEach(r => r.addEventListener('change', (e) => setRhcLogoMode(e.target.value)));
+
+  // Two more optional small logos, same upload pattern as the main one
+  // (setLogo/shrinkLogo): a logo dedicated to the Riverty redirect page's
+  // header, and an icon for its "Order details" rows. Each falls back to the
+  // main merchant logo, then initials, when nothing is uploaded here.
+  let rhcLogoLinkData = '';
+  let orderIconLinkData = '';
+  function setRhcLogoImage(dataUrl){
+    document.getElementById('rhcLogoPreview').innerHTML = `<img src="${dataUrl}" alt="Redirect page logo">`;
+    document.getElementById('rhcLogoClearBtn').hidden = false;
+    applyRhcLogoMode();
+  }
+  function clearRhcLogoImage(){
+    document.getElementById('rhcLogoPreview').innerHTML = '';
+    document.getElementById('rhcLogoClearBtn').hidden = true;
+    rhcLogoLinkData = '';
+    applyRhcLogoMode();
+  }
+  const rhcLogoInput = document.getElementById('rhcLogoInput');
+  rhcLogoInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      setRhcLogoImage(ev.target.result);
+      rhcLogoLinkData = await shrinkLogo(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('rhcLogoClearBtn').addEventListener('click', () => { rhcLogoInput.value = ''; clearRhcLogoImage(); });
+
+  function setOrderIconImage(dataUrl){
+    document.getElementById('orderIconPreview').innerHTML = `<img src="${dataUrl}" alt="Order details icon">`;
+    document.getElementById('orderIconClearBtn').hidden = false;
+  }
+  function clearOrderIconImage(){
+    document.getElementById('orderIconPreview').innerHTML = '';
+    document.getElementById('orderIconClearBtn').hidden = true;
+    orderIconLinkData = '';
+  }
+  const orderIconInput = document.getElementById('orderIconInput');
+  orderIconInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      setOrderIconImage(ev.target.result);
+      orderIconLinkData = await shrinkLogo(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById('orderIconClearBtn').addEventListener('click', () => { orderIconInput.value = ''; clearOrderIconImage(); });
+
+  // Whether the merchant name shows next to the Order details icon on the
+  // Riverty redirect page (the amount always shows either way).
+  let showMerchantName = true;
+  document.getElementById('rhcShowNameToggle').addEventListener('change', (e) => {
+    showMerchantName = e.target.checked;
+    updateRhcMerchantLines();
+  });
+  function updateRhcMerchantLines(){
+    const t = orderTotals();
+    document.querySelectorAll('[data-rhc-merchant-line]').forEach(el => {
+      el.textContent = showMerchantName ? `${storeName} (${money(t.total)})` : money(t.total);
+    });
+  }
+
   // Neutral card mark used when the merchant white-labels the Riverty methods:
   // same method names, no provider branding on the merchant's own checkout.
-  const WHITE_LABEL_ICON = '<svg viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="1.67" y="3.34" width="16.72" height="13.37" rx="2.2"/><path d="M1.67163 6.69H18.388M1.67163 10.03H18.388"/><path d="M12.5373 13.37H15.8806" stroke-linecap="round"/></svg>';
+  const WHITE_LABEL_ICON = '<svg viewBox="28.8 10.78 31 34.22" fill="none" stroke="currentColor" stroke-width="1.82495"><path d="M36.2462 34.5916H52.3573M36.2462 38.1401H52.3573M46.9361 29.2688L46.4537 29.4411C42.6537 30.7983 38.6562 27.9811 38.6562 23.9461C38.6562 19.911 42.6537 17.0939 46.4537 18.451L46.9361 18.6233M36.2905 22.7632H43.3876M36.2905 25.1289H43.3876M50.7462 11.7797H29.8018V44.0019H58.8018V19.8352L50.7462 11.7797Z"/></svg>';
 
   // "Payments with RIVERTY" attribution, shown under white-labelled methods
   // that still settle through Riverty (14-day invoice in DE: "Powered by").
@@ -6284,11 +6435,12 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
 
   function rivertyMerchantAvatarHTML(){
     const store = (MERCHANT && MERCHANT.store) || {};
-    const uploaded = document.querySelector('#logoMark img');
-    const src = store.faviconUrl ? cleanUrl(store.faviconUrl) : (uploaded ? uploaded.src : '');
+    const own = document.querySelector('#orderIconPreview img');
+    const main = mainLogoImg();
+    const src = own ? own.src : (store.faviconUrl ? cleanUrl(store.faviconUrl) : (main ? main.src : ''));
     const initials = escapeHTML(initialsOf(storeName));
-    // Falls back to initials if the icon fails to load.
-    return src ? `<img src="${src}" alt="" onerror="this.parentNode.textContent='${initials}'">` : initials;
+    // Falls back to initials (and the dark avatar background) if the icon fails to load.
+    return src ? `<img src="${src}" alt="" onerror="this.parentNode.classList.remove('has-img'); this.parentNode.textContent='${initials}'">` : initials;
   }
   function rivertyOrderLinesHTML(){
     const t = orderTotals();
@@ -6313,8 +6465,12 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const t = orderTotals();
     const c = body.authorizeRequest.customer;
     const copy = RIVERTY_HOSTED_COPY[m.id] || RIVERTY_HOSTED_COPY.invoice14;
-    document.querySelectorAll('[data-rhc-merchant-avatar]').forEach(el => { el.innerHTML = rivertyMerchantAvatarHTML(); });
-    document.querySelectorAll('[data-rhc-merchant-line]').forEach(el => { el.textContent = `${storeName} (${money(t.total)})`; });
+    document.querySelectorAll('[data-rhc-merchant-avatar]').forEach(el => {
+      const html = rivertyMerchantAvatarHTML();
+      el.innerHTML = html;
+      el.classList.toggle('has-img', html.startsWith('<img'));
+    });
+    updateRhcMerchantLines();
     document.querySelectorAll('[data-rhc-lines]').forEach(el => { el.innerHTML = rivertyOrderLinesHTML(); });
     document.getElementById('rhcMethodTitle').textContent = copy.title;
     document.getElementById('rhcMethodTagline').textContent = isDachGreyInvoice14(m.id) ? DACH_GREY_INVOICE14_TAGLINE : copy.tagline;
@@ -7478,6 +7634,7 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const img = mark.querySelector('img');
     const fit = () => mark.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight * 1.25);
     if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+    applyRhcLogoMode();
   }
   function shrinkLogo(dataUrl){
     return new Promise(resolve => {
@@ -7530,6 +7687,8 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     });
     if (dobMode !== 'riverty') params.set('dob', dobMode);
     if (whiteLabelRiverty) params.set('wl', '1');
+    if (rhcLogoMode === 'merchant') params.set('rhclogo', 'merchant');
+    if (!showMerchantName) params.set('showname', '0');
     const offIds = PAYMENT_METHODS.filter(m => !m.enabled).map(m => m.id);
     if (rivertyNewCustomer) params.set('newuser', '1');
     if (rivertyIbanOnFile) params.set('iban', '1');
@@ -7567,6 +7726,9 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const dobParam = params.get('dob');
     setDobMode(dobParam === '1' ? 'merchant' : dobParam); // '1' = links from before V0.08
     setWhiteLabel(params.get('wl') === '1');
+    setRhcLogoMode(params.get('rhclogo') === 'merchant' ? 'merchant' : 'riverty');
+    showMerchantName = params.get('showname') !== '0';
+    document.getElementById('rhcShowNameToggle').checked = showMerchantName;
     // newuser wins over iban, as before; passkey comes last.
     setShopperType(params.get('newuser') === '1' ? 'new' : (params.get('iban') === '1' ? 'iban' : (params.get('passkey') === '1' ? 'passkey' : 'returning')));
     rivertyCreditAgreement = params.get('credit') === '1';
@@ -7649,7 +7811,11 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   function pageBaseUrl(){ return window.location.href.split(/[?#]/)[0]; }
   document.getElementById('applyConfigBtn').addEventListener('click', () => {
     trackEvent('customize_applied', { style: sfStyle, market: currentMarket, checkout: sfCheckout, grey_label: whiteLabelRiverty });
-    const logoPart = logoLinkData ? '#' + new URLSearchParams({ logo: logoLinkData }).toString() : '';
+    const logoParams = new URLSearchParams();
+    if (logoLinkData) logoParams.set('logo', logoLinkData);
+    if (rhcLogoLinkData) logoParams.set('rhclogoimg', rhcLogoLinkData);
+    if (orderIconLinkData) logoParams.set('ordericonimg', orderIconLinkData);
+    const logoPart = [...logoParams.keys()].length ? '#' + logoParams.toString() : '';
     window.location.href = pageBaseUrl() + '?' + buildConfigQuery() + logoPart;
   });
   document.getElementById('resetBrand').addEventListener('click', () => {
@@ -7663,6 +7829,8 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
     const params = new URLSearchParams(buildConfigQuery());
     params.set('lock', '1');
     if (logoLinkData) params.set('logo', logoLinkData);
+    if (rhcLogoLinkData) params.set('rhclogoimg', rhcLogoLinkData);
+    if (orderIconLinkData) params.set('ordericonimg', orderIconLinkData);
     return pageBaseUrl() + '#j=' + b64urlEncode(params.toString());
   }
   document.getElementById('copyMerchantLinkBtn').addEventListener('click', async () => {
@@ -7683,6 +7851,25 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   // bump the version by 0.01, set the UTC timestamp, the person who made the
   // change and a short list of what changed. The Customize panel shows it.
   const VERSION_HISTORY = [
+    {
+      version: '0.53',
+      date: '2026-12-14T00:00:00Z',
+      author: '',
+      changes: [
+        'Customize > Brand now groups all logo options together at the top: the main merchant logo (unchanged), "Logo on the Riverty redirect page" (moved up from Riverty flow, now with its own optional upload that overrides the main logo just for that header), and a new icon upload for the "Order details" rows on the redirect page. Each falls back to the main logo, then initials, when nothing is uploaded for it. Saved in the merchant link as rhclogoimg and ordericonimg.',
+        'Customize > Brand: new "Show the merchant name" toggle for Order details on the Riverty redirect page. Off drops the store name, keeping just the amount. Saved in the merchant link as showname=0.',
+        'Fixed: typing a new Store name in Customize now updates the preview live (header, title, footer), like every other field here, instead of only after Apply changes.'
+      ]
+    },
+    {
+      version: '0.52',
+      date: '2026-12-14T00:00:00Z',
+      author: '',
+      changes: [
+        'New Customize > Riverty flow > "Logo on the Riverty page" toggle. Riverty (default) keeps the Riverty wordmark in the hosted page\'s header; Merchant logo swaps in the merchant\'s own logo/wordmark (or initials, if none is set) instead. Saved in the merchant link as rhclogo=merchant. The page itself, and its domain, stay Riverty\'s either way, same as grey label.',
+        'Grey label icon: the generic Riverty methods mark is now a CDN logo asset (its own invoice glyph, cropped to drop the asset\'s card-style frame) instead of an inline placeholder icon.'
+      ]
+    },
     {
       version: '0.51',
       date: '2026-12-07T08:53:00Z',
@@ -8122,7 +8309,12 @@ SF.variant('footer', 'bold', { label: 'Bold footer: ink newsletter band, calm co
   (function applyLinkLogo(){
     const logo = PAGE_PARAMS.get('logo');
     if (logo && LINK_LOGO_PATTERN.test(logo)) { setLogo(logo); logoLinkData = logo; }
+    const rhcLogo = PAGE_PARAMS.get('rhclogoimg');
+    if (rhcLogo && LINK_LOGO_PATTERN.test(rhcLogo)) { setRhcLogoImage(rhcLogo); rhcLogoLinkData = rhcLogo; }
+    const orderIcon = PAGE_PARAMS.get('ordericonimg');
+    if (orderIcon && LINK_LOGO_PATTERN.test(orderIcon)) { setOrderIconImage(orderIcon); orderIconLinkData = orderIcon; }
   })();
+  applyRhcLogoMode(); // after the store name and logo (uploaded, linked or merchant-config) are all settled
   trackEvent('demo_viewed', {
     style: sfStyle, market: currentMarket, checkout: sfCheckout, grey_label: whiteLabelRiverty,
     merchant_mode: !!MERCHANT, merchant_name: MERCHANT ? (MERCHANT.name || null) : null,
